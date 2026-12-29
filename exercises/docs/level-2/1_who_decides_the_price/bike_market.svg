@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="Three buyers on the left want to pay at most 100, 85 and 60 euros for a bike. Three sellers on the right want at least 60, 45 and 20 euros. In the middle is a bike with a question mark as its price">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" text-anchor="middle" font-size="24" font-weight="bold">What will a bike cost?</text>
+<path d="M30 340H770" stroke="#59616d" stroke-width="4"/>
+<g transform="translate(70 338) scale(1)" fill="#1f5fa8"><circle cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
+<rect x="33.0" y="178.0" width="74" height="36" rx="10" fill="#fff" stroke="#1f5fa8" stroke-width="2.5"/><path d="M62 213.0L70 228.0L78 213.0Z" fill="#1f5fa8"/><text x="70" y="202" text-anchor="middle" font-size="18" fill="#1f5fa8" font-weight="bold">€100</text>
+<g transform="translate(150 338) scale(1)" fill="#1f5fa8"><circle cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
+<rect x="113.0" y="142.0" width="74" height="36" rx="10" fill="#fff" stroke="#1f5fa8" stroke-width="2.5"/><path d="M142 177.0L150 192.0L158 177.0Z" fill="#1f5fa8"/><text x="150" y="166" text-anchor="middle" font-size="18" fill="#1f5fa8" font-weight="bold">€85</text>
+<g transform="translate(230 338) scale(1)" fill="#1f5fa8"><circle cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
+<rect x="193.0" y="178.0" width="74" height="36" rx="10" fill="#fff" stroke="#1f5fa8" stroke-width="2.5"/><path d="M222 213.0L230 228.0L238 213.0Z" fill="#1f5fa8"/><text x="230" y="202" text-anchor="middle" font-size="18" fill="#1f5fa8" font-weight="bold">€60</text>
+<g transform="translate(570 338) scale(1)" fill="#2f8f4e"><circle cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
+<rect x="533.0" y="178.0" width="74" height="36" rx="10" fill="#fff" stroke="#2f8f4e" stroke-width="2.5"/><path d="M562 213.0L570 228.0L578 213.0Z" fill="#2f8f4e"/><text x="570" y="202" text-anchor="middle" font-size="18" fill="#2f8f4e" font-weight="bold">€60</text>
+<g transform="translate(650 338) scale(1)" fill="#2f8f4e"><circle cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
+<rect x="613.0" y="142.0" width="74" height="36" rx="10" fill="#fff" stroke="#2f8f4e" stroke-width="2.5"/><path d="M642 177.0L650 192.0L658 177.0Z" fill="#2f8f4e"/><text x="650" y="166" text-anchor="middle" font-size="18" fill="#2f8f4e" font-weight="bold">€45</text>
+<g transform="translate(730 338) scale(1)" fill="#2f8f4e"><circle cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
+<rect x="693.0" y="178.0" width="74" height="36" rx="10" fill="#fff" stroke="#2f8f4e" stroke-width="2.5"/><path d="M722 213.0L730 228.0L738 213.0Z" fill="#2f8f4e"/><text x="730" y="202" text-anchor="middle" font-size="18" fill="#2f8f4e" font-weight="bold">€20</text>
+<g transform="translate(400 338)" fill="none" stroke="#d98200" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="-52" cy="-32" r="32"/><circle cx="52" cy="-32" r="32"/><path d="M-52 -32L-24 -84H34L52 -32M-24 -84L0 -32L34 -84M0 -32H-52M-24 -84L-30 -98M-42 -98H-18M34 -84L28 -104H46"/></g>
+<text x="400" y="190" text-anchor="middle" font-size="44" fill="#c8452f" font-weight="bold">€ ?</text>
+<text x="150" y="112" text-anchor="middle" fill="#1f5fa8" font-weight="bold">I pay at most ...</text>
+<text x="650" y="112" text-anchor="middle" fill="#2f8f4e" font-weight="bold">I want at least ...</text>
+<text x="400" y="386" text-anchor="middle">Nobody knows what the others think</text>
+</svg>

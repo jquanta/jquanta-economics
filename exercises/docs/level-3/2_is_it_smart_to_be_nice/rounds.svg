@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="Two players in seven rounds. Blue does in every round what red did in the round before. In round 2, red thinks only of itself, and blue does the same in round 3. What does red do in round 7?">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" text-anchor="middle" font-size="24" font-weight="bold">Do you trust the other one?</text>
+<g transform="translate(90 190) scale(1.1)" fill="#1f5fa8"><circle cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
+<g transform="translate(90 340) scale(1.1)" fill="#c8452f"><circle cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
+<rect x="156" y="111" width="68" height="68" rx="10" fill="#fff" stroke="#2f8f4e" stroke-width="4"/>
+<path d="M174 147L186 160L208 131" fill="none" stroke="#2f8f4e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="156" y="261" width="68" height="68" rx="10" fill="#fff" stroke="#2f8f4e" stroke-width="4"/>
+<path d="M174 297L186 310L208 281" fill="none" stroke="#2f8f4e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="190" y="228" text-anchor="middle" font-size="18" fill="#59616d">1</text>
+<rect x="242" y="111" width="68" height="68" rx="10" fill="#fff" stroke="#2f8f4e" stroke-width="4"/>
+<path d="M260 147L272 160L294 131" fill="none" stroke="#2f8f4e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="242" y="261" width="68" height="68" rx="10" fill="#fff" stroke="#c8452f" stroke-width="4"/>
+<path d="M262 281L290 309M290 281L262 309" stroke="#c8452f" stroke-width="7" stroke-linecap="round"/>
+<text x="276" y="228" text-anchor="middle" font-size="18" fill="#59616d">2</text>
+<rect x="328" y="111" width="68" height="68" rx="10" fill="#fff" stroke="#c8452f" stroke-width="4"/>
+<path d="M348 131L376 159M376 131L348 159" stroke="#c8452f" stroke-width="7" stroke-linecap="round"/>
+<rect x="328" y="261" width="68" height="68" rx="10" fill="#fff" stroke="#c8452f" stroke-width="4"/>
+<path d="M348 281L376 309M376 281L348 309" stroke="#c8452f" stroke-width="7" stroke-linecap="round"/>
+<text x="362" y="228" text-anchor="middle" font-size="18" fill="#59616d">3</text>
+<rect x="414" y="111" width="68" height="68" rx="10" fill="#fff" stroke="#c8452f" stroke-width="4"/>
+<path d="M434 131L462 159M462 131L434 159" stroke="#c8452f" stroke-width="7" stroke-linecap="round"/>
+<rect x="414" y="261" width="68" height="68" rx="10" fill="#fff" stroke="#2f8f4e" stroke-width="4"/>
+<path d="M432 297L444 310L466 281" fill="none" stroke="#2f8f4e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="448" y="228" text-anchor="middle" font-size="18" fill="#59616d">4</text>
+<rect x="500" y="111" width="68" height="68" rx="10" fill="#fff" stroke="#2f8f4e" stroke-width="4"/>
+<path d="M518 147L530 160L552 131" fill="none" stroke="#2f8f4e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="500" y="261" width="68" height="68" rx="10" fill="#fff" stroke="#2f8f4e" stroke-width="4"/>
+<path d="M518 297L530 310L552 281" fill="none" stroke="#2f8f4e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="534" y="228" text-anchor="middle" font-size="18" fill="#59616d">5</text>
+<rect x="586" y="111" width="68" height="68" rx="10" fill="#fff" stroke="#2f8f4e" stroke-width="4"/>
+<path d="M604 147L616 160L638 131" fill="none" stroke="#2f8f4e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="586" y="261" width="68" height="68" rx="10" fill="#fff" stroke="#2f8f4e" stroke-width="4"/>
+<path d="M604 297L616 310L638 281" fill="none" stroke="#2f8f4e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="620" y="228" text-anchor="middle" font-size="18" fill="#59616d">6</text>
+<rect x="672" y="111" width="68" height="68" rx="10" fill="#fff" stroke="#2f8f4e" stroke-width="4"/>
+<path d="M690 147L702 160L724 131" fill="none" stroke="#2f8f4e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="672" y="261" width="68" height="68" rx="10" fill="#fff" stroke="#d98200" stroke-width="4"/>
+<text x="706" y="309" text-anchor="middle" font-size="40" fill="#d98200" font-weight="bold">?</text>
+<text x="706" y="228" text-anchor="middle" font-size="18" fill="#59616d">7</text>
+<text x="448" y="384" text-anchor="middle">✓ works together, ✗ thinks only of itself</text>
+</svg>

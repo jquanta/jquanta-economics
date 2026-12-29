@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="Two loaves of bread that look the same. The one from 1970 costs 36 cents, and the one from 2018 costs 1 euro and 16 cents">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" text-anchor="middle" font-size="24" font-weight="bold">Bread, then and now</text>
+<path d="M40 300H760" stroke="#59616d" stroke-width="4"/>
+<path d="M120 298V238C85 188 140 163 170 176C200 158 230 160 250 176C285 163 335 188 300 238V298Z" fill="#d9a05b" stroke="#a86f2d" stroke-width="4" stroke-linejoin="round"/><path d="M160 198L180 228M202 190L222 220M244 198L264 228" stroke="#a86f2d" stroke-width="5" stroke-linecap="round"/>
+<path d="M500 298V238C465 188 520 163 550 176C580 158 610 160 630 176C665 163 715 188 680 238V298Z" fill="#d9a05b" stroke="#a86f2d" stroke-width="4" stroke-linejoin="round"/><path d="M540 198L560 228M582 190L602 220M624 198L644 228" stroke="#a86f2d" stroke-width="5" stroke-linecap="round"/>
+<path d="M160.0 264L176.0 244H260.0V284H176.0Z" fill="#c8452f"/><circle cx="176.0" cy="264" r="4" fill="#fff"/><text x="218" y="271" text-anchor="middle" fill="#fff" font-weight="bold">€0.36</text>
+<path d="M540.0 264L556.0 244H640.0V284H556.0Z" fill="#1f5fa8"/><circle cx="556.0" cy="264" r="4" fill="#fff"/><text x="598" y="271" text-anchor="middle" fill="#fff" font-weight="bold">€1.16</text>
+<text x="210" y="340" text-anchor="middle" font-size="24" font-weight="bold">1970</text>
+<text x="590" y="340" text-anchor="middle" font-size="24" font-weight="bold">2018</text>
+<text x="400" y="230" text-anchor="middle" font-size="70" fill="#d98200" font-weight="bold">?</text>
+<text x="400" y="390" text-anchor="middle">A loaf of bread. When was it really cheaper?</text>
+</svg>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JQuanta Economics</title>
+  <meta name="description" content="Find out how people deal with money, and with each other, in Java. Exercises to discover economics, game theory and programming.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jquanta.dev/economics/">
+  <meta property="og:site_name" content="JQuanta Economics">
+  <meta property="og:title" content="JQuanta Economics: money, markets, and if it’s smart to be nice">
+  <meta property="og:description" content="Discover economics and programming together, in Java. Free for everybody.">
+  <meta property="og:image" content="https://jquanta.dev/economics/docs/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="JQuanta Economics. A pattern like a carpet, of blue people who work together and red people who think only of themselves">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="exercises/docs/exercise.css">
+  <link rel="stylesheet" href="https://jquanta.dev/shared/homepage.css">
+  <script src="https://jquanta.dev/shared/homepage.js" defer></script>
+  <style>
+    /* The colors of the picture. All other styling is shared with our other sites */
+    .together { fill: light-dark(#1f5fa8, #2f6cb3); }
+    .alone { fill: light-dark(#c8452f, #e0694f); }
+    .frame { fill: none; stroke: var(--text); stroke-width: 3; }
+  </style>
+  <script>
+    // Light or dark, if you have chosen one here or on one of the other websites
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<a class="up" href="https://jquanta.dev/">← All sciences</a>
+<button class="theme" type="button" hidden></button>
+<main>
+  <div class="hero">
+    <div>
+      <div class="name long">
+        <h1>JQuanta Economics</h1>
+        <a class="stamp" href="#types"><strong>Strongly typed</strong> with euros and interest</a>
+      </div>
+      <p class="lead"><strong>Find out how people deal with money, and with each other, in Java.</strong> You start with a question about a jar, a bike or an auction, and find the answer with a small program.</p>
+      <p class="go"><a class="main" href="exercises/docs/level-1/1_the_snowball/the_snowball.html">Start with exercise 1</a> <a href="https://github.com/jquanta/jquanta-economics">See the code on GitHub</a></p>
+    </div>
+    <figure>
+      <svg viewBox="-4 0 294 292" aria-hidden="true"><rect class="together" x="2" y="1" width="284" height="290" rx="8"/><path class="alone" transform="translate(7.5 9.5) scale(4.64)" d="M1 1h9v1h-9zM17 1h9v1h-9zM33 1h9v1h-9zM49 1h9v1h-9zM1 2h9v1h-9zM17 2h9v1h-9zM33 2h9v1h-9zM49 2h9v1h-9zM1 3h9v1h-9zM17 3h9v1h-9zM33 3h9v1h-9zM49 3h9v1h-9zM1 4h7v1h-7zM17 4h7v1h-7zM35 4h7v1h-7zM51 4h7v1h-7zM1 5h7v1h-7zM17 5h7v1h-7zM35 5h7v1h-7zM51 5h7v1h-7zM1 6h7v1h-7zM17 6h7v1h-7zM35 6h7v1h-7zM51 6h7v1h-7zM1 7h7v1h-7zM17 7h7v1h-7zM35 7h7v1h-7zM51 7h7v1h-7zM1 8h3v1h-3zM15 8h9v1h-9zM35 8h9v1h-9zM55 8h3v1h-3zM1 9h3v1h-3zM9 9h7v1h-7zM19 9h7v1h-7zM33 9h7v1h-7zM43 9h7v1h-7zM55 9h3v1h-3zM9 10h7v1h-7zM21 10h5v1h-5zM33 10h5v1h-5zM43 10h7v1h-7zM9 11h7v1h-7zM21 11h5v1h-5zM33 11h5v1h-5zM43 11h7v1h-7zM9 12h7v1h-7zM43 12h7v1h-7zM9 13h7v1h-7zM43 13h7v1h-7zM9 14h7v1h-7zM43 14h7v1h-7zM8 15h8v1h-8zM21 15h3v1h-3zM35 15h3v1h-3zM43 15h8v1h-8zM8 16h1v1h-1zM21 16h3v1h-3zM35 16h3v1h-3zM50 16h1v1h-1zM1 17h8v1h-8zM17 17h9v1h-9zM33 17h9v1h-9zM50 17h8v1h-8zM1 18h8v1h-8zM17 18h5v1h-5zM23 18h3v1h-3zM33 18h3v1h-3zM37 18h5v1h-5zM50 18h8v1h-8zM1 19h9v1h-9zM17 19h9v1h-9zM33 19h9v1h-9zM49 19h9v1h-9zM1 20h9v1h-9zM17 20h7v1h-7zM35 20h7v1h-7zM49 20h9v1h-9zM1 21h11v1h-11zM15 21h9v1h-9zM35 21h9v1h-9zM47 21h11v1h-11zM1 22h11v1h-11zM15 22h3v1h-3zM19 22h5v1h-5zM35 22h5v1h-5zM41 22h3v1h-3zM47 22h11v1h-11zM1 23h11v1h-11zM15 23h9v1h-9zM35 23h9v1h-9zM47 23h11v1h-11zM1 24h3v1h-3zM9 24h3v1h-3zM17 24h3v1h-3zM39 24h3v1h-3zM47 24h3v1h-3zM55 24h3v1h-3zM1 25h3v1h-3zM9 25h3v1h-3zM17 25h3v1h-3zM25 25h9v1h-9zM39 25h3v1h-3zM47 25h3v1h-3zM55 25h3v1h-3zM25 26h9v1h-9zM25 27h9v1h-9zM25 28h9v1h-9zM25 29h9v1h-9zM25 30h9v1h-9zM25 31h9v1h-9zM25 32h9v1h-9zM1 33h3v1h-3zM9 33h3v1h-3zM17 33h3v1h-3zM25 33h9v1h-9zM39 33h3v1h-3zM47 33h3v1h-3zM55 33h3v1h-3zM1 34h3v1h-3zM9 34h3v1h-3zM17 34h3v1h-3zM39 34h3v1h-3zM47 34h3v1h-3zM55 34h3v1h-3zM1 35h11v1h-11zM15 35h9v1h-9zM35 35h9v1h-9zM47 35h11v1h-11zM1 36h11v1h-11zM15 36h3v1h-3zM19 36h5v1h-5zM35 36h5v1h-5zM41 36h3v1h-3zM47 36h11v1h-11zM1 37h11v1h-11zM15 37h9v1h-9zM35 37h9v1h-9zM47 37h11v1h-11zM1 38h9v1h-9zM17 38h7v1h-7zM35 38h7v1h-7zM49 38h9v1h-9zM1 39h9v1h-9zM17 39h9v1h-9zM33 39h9v1h-9zM49 39h9v1h-9zM1 40h8v1h-8zM17 40h5v1h-5zM23 40h3v1h-3zM33 40h3v1h-3zM37 40h5v1h-5zM50 40h8v1h-8zM1 41h8v1h-8zM17 41h9v1h-9zM33 41h9v1h-9zM50 41h8v1h-8zM8 42h1v1h-1zM21 42h3v1h-3zM35 42h3v1h-3zM50 42h1v1h-1zM8 43h8v1h-8zM21 43h3v1h-3zM35 43h3v1h-3zM43 43h8v1h-8zM9 44h7v1h-7zM43 44h7v1h-7zM9 45h7v1h-7zM43 45h7v1h-7zM9 46h7v1h-7zM43 46h7v1h-7zM9 47h7v1h-7zM21 47h5v1h-5zM33 47h5v1h-5zM43 47h7v1h-7zM9 48h7v1h-7zM21 48h5v1h-5zM33 48h5v1h-5zM43 48h7v1h-7zM1 49h3v1h-3zM9 49h7v1h-7zM19 49h7v1h-7zM33 49h7v1h-7zM43 49h7v1h-7zM55 49h3v1h-3zM1 50h3v1h-3zM15 50h9v1h-9zM35 50h9v1h-9zM55 50h3v1h-3zM1 51h7v1h-7zM17 51h7v1h-7zM35 51h7v1h-7zM51 51h7v1h-7zM1 52h7v1h-7zM17 52h7v1h-7zM35 52h7v1h-7zM51 52h7v1h-7zM1 53h7v1h-7zM17 53h7v1h-7zM35 53h7v1h-7zM51 53h7v1h-7zM1 54h7v1h-7zM17 54h7v1h-7zM35 54h7v1h-7zM51 54h7v1h-7zM1 55h9v1h-9zM17 55h9v1h-9zM33 55h9v1h-9zM49 55h9v1h-9zM1 56h9v1h-9zM17 56h9v1h-9zM33 56h9v1h-9zM49 56h9v1h-9zM1 57h9v1h-9zM17 57h9v1h-9zM33 57h9v1h-9zM49 57h9v1h-9z"/><rect class="frame" x="1.5" y="1.5" width="285" height="289" rx="7"/></svg>
+      <figcaption><strong>A town of neighbors.</strong> Blue people work together, and red ones think only of themselves. Everybody copies the neighbor who does best. It started with one red person in the middle. <a href="exercises/docs/level-3/2_is_it_smart_to_be_nice/is_it_smart_to_be_nice.html">Who wins in the end?</a></figcaption>
+    </figure>
+  </div>
+
+  <h2 id="goal">Our goal</h2>
+  <div class="text">
+    <p><strong>We want young people to discover economics and programming together, because each makes the other easier to understand.</strong></p>
+    <p>Economics is not only about money. It’s about choices: what you do, what others do, and what comes out if everybody does it at the same time. That is often a surprise. You can’t ask a whole country to try something. But in a program, you can.</p>
+    <p>That is why we want:</p>
+    <ul>
+      <li><strong>Questions first.</strong> Every exercise starts with something that you want to know, not with a formula.</li>
+      <li><strong>Try it out.</strong> Open a market, hold an auction a million times, or let farmers make mistakes for twenty years.</li>
+      <li><strong>Honest about people.</strong> Real people are not like the ones in a program. Every page tells what is different.</li>
+      <li><strong>Numbers, and not opinions.</strong> Your program shows what a law does to a price. What is fair, you decide yourself.</li>
+      <li><strong>Mistakes that help you.</strong> If you mix up money and a percentage, Java tells you before your program runs.</li>
+      <li><strong>Free for everybody.</strong> Use it at home or at school, change it, and share it.</li>
+    </ul>
+    <p>It is made for learning, from about 13 years old, and for the parents and teachers who help. <a href="docs/for_teachers.html">For teachers</a> shows which exercise fits your lesson.</p>
+  </div>
+
+  <h2 id="types">Euros aren’t percent</h2>
+  <div class="two">
+    <div>
+      <p>You have €600, and the bank gives you 5. 5 what? If it’s 5 euros, you have €605. If it’s 5%, you have €630. For a computer that only knows numbers, both are just a 5.</p>
+      <p>Here, an amount is <code>Money</code>, and 5% a year is an <code>InterestRate</code>. They are <strong>two different types</strong>. You can’t add a percentage to an amount by accident, because Java knows the difference. Money also knows its currency: if you add euros and guilders, your program stops, and tells you why.</p>
+    </div>
+    <pre><code>Money savings = Money.euros(600);
+InterestRate rate =
+        InterestRate.ofPercent(5);
+
+Money right =
+        savings.plus(rate.on(savings));
+Money wrong = savings.plus(rate);
+
+error: incompatible types:
+InterestRate cannot be converted to Money</code></pre>
+  </div>
+
+  <h2 id="exercises">The exercises</h2>
+  <div class="tabs" role="tablist" aria-label="Levels" hidden>
+    <button role="tab" id="tab-1" aria-controls="level-1">Level 1 <span>age 13+</span></button>
+    <button role="tab" id="tab-2" aria-controls="level-2">Level 2 <span>age 15+</span></button>
+    <button role="tab" id="tab-3" aria-controls="level-3">Level 3 <span>age 17+</span></button>
+  </div>
+
+  <section class="level" id="level-1" role="tabpanel" aria-labelledby="tab-1">
+  <p class="text"><strong>Level 1.</strong> You need a little bit of Java, or somebody who can help you start. You write short methods, with many hints. The age is only a hint: if you are curious, just try.</p>
+  <ol class="cards">
+    <li><a href="exercises/docs/level-1/1_the_snowball/the_snowball.html"><img src="exercises/docs/level-1/1_the_snowball/snowball.svg" alt=""><h3>1. How much is patience worth?</h3></a><p>€600 a year, in a jar or at the bank. What is the difference after 30 years?</p><p class="about">About saving, and interest on interest</p></li>
+    <li><a href="exercises/docs/level-1/2_cheaper_in_the_past/cheaper_in_the_past.html"><img src="exercises/docs/level-1/2_cheaper_in_the_past/two_loaves.svg" alt=""><h3>2. Was everything cheaper in the past?</h3></a><p>In 1970, bread cost 36 cents. Did it really get more expensive?</p><p class="about">About inflation, and real prices since 1970</p></li>
+  </ol>
+  </section>
+
+  <section class="level" id="level-2" role="tabpanel" aria-labelledby="tab-2">
+  <p class="text"><strong>Level 2.</strong> You combine what you know, and you get fewer hints. Guess before you calculate: many answers are a surprise.</p>
+  <ol class="cards">
+    <li><a href="exercises/docs/level-2/1_who_decides_the_price/who_decides_the_price.html"><img src="exercises/docs/level-2/1_who_decides_the_price/bike_market.svg" alt=""><h3>1. Who decides the price?</h3></a><p>24 people trade bikes, and nobody is the boss. Do they find one price?</p><p class="about">About supply and demand, and a law that makes bikes cheap</p></li>
+    <li><a href="exercises/docs/level-2/2_what_should_you_bid/what_should_you_bid.html"><img src="exercises/docs/level-2/2_what_should_you_bid/envelopes.svg" alt=""><h3>2. What should you bid?</h3></a><p>A guitar is worth €60 to you. Do you bid €60?</p><p class="about">About auctions, and winners who pay too much</p></li>
+    <li><a href="exercises/docs/level-2/3_the_pig_cycle/the_pig_cycle.html"><img src="exercises/docs/level-2/3_the_pig_cycle/pigs.svg" alt=""><h3>3. Why does the price of pigs go up and down?</h3></a><p>Farmers look at the price of today, and are always too late.</p><p class="about">About waves in a market, and how they stop</p></li>
+  </ol>
+  </section>
+
+  <section class="level" id="level-3" role="tabpanel" aria-labelledby="tab-3">
+  <p class="text"><strong>Level 3.</strong> You build the heart of the program yourself, and you check it against the real world. Then you decide how far you can trust it.</p>
+  <ol class="cards">
+    <li><a href="exercises/docs/level-3/1_smart_and_everybody_loses/smart_and_everybody_loses.html"><img src="exercises/docs/level-3/1_smart_and_everybody_loses/ice_cream.svg" alt=""><h3>1. How can everybody be smart, and everybody lose?</h3></a><p>Two ice cream stands, and a lake with too many nets. Nobody makes a mistake.</p><p class="about">About game theory, and things that belong to everybody</p></li>
+    <li><a href="exercises/docs/level-3/2_is_it_smart_to_be_nice/is_it_smart_to_be_nice.html"><img src="exercises/docs/level-3/2_is_it_smart_to_be_nice/rounds.svg" alt=""><h3>2. Is it smart to be nice?</h3></a><p>Let six plans play against each other for 200 rounds. Which one wins?</p><p class="about">About the prisoner’s dilemma, trust and mistakes</p></li>
+  </ol>
+  </section>
+
+  <h2 id="chart">Draw your own chart</h2>
+  <div class="two">
+    <div>
+      <p>What do you pay for something that cost €1 in 1970? You need three steps:</p>
+      <pre><code>// 1. Create the chart
+SimpleChart chart =
+        new SimpleChart("Since 1970");
+chart.setXAxis("Year");
+chart.setYAxis("Euros");
+
+// 2. Add a point for every year
+double price = 1;
+for (int year = 1971; year &lt;= 2025; year++) {
+    InterestRate up = INFLATION.in(year);
+    price = price * (1 + up.yearly());
+    chart.addPoint("Price", year, price);
+}
+
+// 3. Show the chart
+chart.show();</code></pre>
+      <p>In <a href="exercises/docs/level-1/2_cheaper_in_the_past/cheaper_in_the_past.html">Was everything cheaper in the past?</a>, you use real prices to find out what really got more expensive. Do you want something that moves? That’s just as easy, with a <code>BarRace</code> or a <code>MarketWindow</code>.</p>
+    </div>
+    <a href="exercises/docs/level-1/2_cheaper_in_the_past/cheaper_in_the_past.html"><img class="chart" src="exercises/docs/level-1/2_cheaper_in_the_past/price_chart.png" alt="A line chart. What cost 1 euro in 1970 costs 6 euros in 2025. The line is steep before 1982 and after 2021"></a>
+  </div>
+
+  <h2 id="start">Getting started</h2>
+  <div class="text">
+    <p>All you need is a computer, and everything is free. <a href="https://jquanta.dev/docs/getting_started.html">Getting started</a> shows you step by step how to install Java and run your first program.</p>
+    <p>Do you have Java 25 already? <a href="https://github.com/jquanta/jquanta-economics/archive/refs/heads/master.zip">Download everything</a> and begin with <a href="exercises/docs/level-1/1_the_snowball/the_snowball.html">How much is patience worth?</a>. After your first run, you can work without internet.</p>
+    <p>This project has just started. Did you try an exercise? <a href="https://github.com/jquanta/jquanta-economics/issues">Tell us</a> what you liked, and where you got stuck.</p>
+  </div>
+
+  <h2 id="library">The library</h2>
+  <div class="two">
+    <div>
+      <p>Nobody buys a bike for €100, and nobody sells one for €20. What will it cost?</p>
+      <pre><code>Demand buyers =
+        new Demand(Money.euros(100), 0.2);
+Supply sellers =
+        new Supply(Money.euros(20), 0.2);
+
+Market bikes =
+        new Market(buyers, sellers);
+Money price = bikes.balance();</code></pre>
+      <p>€60: there, people want to buy as many bikes as others want to sell. The library gives you types that know what they are. The charts are part of <a href="https://jquanta.dev/docs/jquanta_common.html">JQuanta Common</a>, which all subjects share.</p>
+    </div>
+    <dl>
+      <dt>Money</dt><dd><code>Money</code>, <code>Currency</code>, <code>InterestRate</code>, <code>Inflation</code>: exact to the cent, in euros or in guilders</dd>
+      <dt>Markets</dt><dd><code>Demand</code>, <code>Supply</code>, <code>Market</code>: who wants to buy, who wants to sell, and for how much</dd>
+      <dt>Auctions</dt><dd><code>Bid</code>, <code>Auction</code>, <code>Sale</code>: who wins, and what the winner pays</dd>
+      <dt>Games</dt><dd><code>PayoffMatrix</code>, <code>Strategy</code>, <code>Match</code>: what you get, if it also depends on others</dd>
+      <dt>On the screen</dt><dd><code>MarketWindow</code>, <code>PayoffWindow</code>, <code>BarRace</code>: a market with sliders, a game step by step, and a race</dd>
+    </dl>
+  </div>
+
+  <h2 id="architecture">The architecture</h2>
+  <p class="text">There are layers. Your program asks a question, and the library knows money, markets and games. A separate part shows them on the screen, and JQuanta Common draws the charts. A layer never uses the ones above it.</p>
+  <p class="text"><a href="https://jquanta.dev/docs/architecture.html">Read more about the architecture</a>: the layers, what all subjects share, and how to add your own formula.</p>
+
+  <h2 id="tinbergen">What did Jan Tinbergen do for economics?</h2>
+  <div class="text">
+    <p>Can you calculate with a whole country? <a href="https://en.wikipedia.org/wiki/Jan_Tinbergen">Jan Tinbergen</a> (1903–1994), from The Hague, studied physics in Leiden. There, he also saw how poor many people in the city were. He decided that he could help them more as an economist, and took <strong>the way of working of a physicist</strong> with him: write down what you think, calculate, and compare it with the real world. You do the same here:</p>
+    <ul>
+      <li><strong>Look for the reason behind a wave.</strong> In 1930, he was one of the three people who explained why some prices go up and down again and again. You do it yourself in <a href="exercises/docs/level-2/3_the_pig_cycle/the_pig_cycle.html">Why does the price of pigs go up and down?</a></li>
+      <li><strong>Put a country in a model.</strong> In 1936, he made the first model of a whole economy, that of the Netherlands. With it, you could try out a plan before you did it. That is still what a model is for, as with the law of the mayor in <a href="exercises/docs/level-2/1_who_decides_the_price/who_decides_the_price.html">Who decides the price?</a></li>
+      <li><strong>Two goals need two tools.</strong> Tinbergen showed that a government needs at least as many tools as it has goals. In <a href="exercises/docs/level-2/1_who_decides_the_price/who_decides_the_price.html">Who decides the price?</a>, one law makes bikes cheap, but it doesn’t give more people a bike.</li>
+    </ul>
+    <p>After the Second World War, he was the first director of the Dutch Central Planning Bureau, that still calculates what plans of politicians would do. In 1969, he and Ragnar Frisch from Norway got the very first Nobel Prize in economics. Four years later, his younger brother Niko also got a Nobel Prize, for how animals behave.</p>
+  </div>
+</main>
+<footer>Part of <a href="https://jquanta.dev/">Learn and play with science, in Java</a>, together with <a href="https://jquanta.dev/physics/">JQuanta Physics</a>, <a href="https://jquanta.dev/chemistry/">JQuanta Chemistry</a>, <a href="https://jquanta.dev/biology/">JQuanta Biology</a>, <a href="https://jquanta.dev/geography/">JQuanta Geography</a>, <a href="https://jquanta.dev/maths/">JQuanta Maths</a>, <a href="https://jquanta.dev/music/">JQuanta Music</a>, <a href="https://jquanta.dev/energy/">JQuanta Energy</a>, <a href="https://jquanta.dev/climate/">JQuanta Climate</a> and <a href="https://jquanta.dev/health/">JQuanta Health</a>.<br> Made by <a href="https://x.com/markhm">Mark Hissink Muller</a> and <a href="https://claude.com/claude-code">Claude Code</a>, with <a href="https://www.jfree.org/jfreechart/">JFreeChart</a> by David Gilbert and contributors, <a href="https://djunits.org/manual/">DJUnits</a> by Alexander Verbraeck and colleagues, and prices from <a href="https://www.cbs.nl">CBS</a>. <a href="https://github.com/jquanta/jquanta-economics#real-data">All data and their licenses</a>.<br> Free to use, change and share under the <a href="https://github.com/jquanta/jquanta-economics/blob/master/LICENSE">BSD 3-Clause license</a>.</footer>
+</body>
+</html>

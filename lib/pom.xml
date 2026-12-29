@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>dev.jquanta</groupId>
+        <artifactId>jquanta-economics-parent</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>jquanta-economics</artifactId>
+    <name>JQuanta Economics - library</name>
+    <description>Money, interest, markets, auctions and games, on top of JQuanta Common.</description>
+
+    <dependencies>
+        <dependency>
+            <!-- Only its classes without a window, such as Probability. OnlyCalculationsTest checks that -->
+            <groupId>dev.jquanta</groupId>
+            <artifactId>jquanta-common</artifactId>
+        </dependency>
+    </dependencies>
+</project>

@@ -1,0 +1,215 @@
+# How much is patience worth?
+
+**You put €600 in a jar every year. A friend puts €600 a year in a savings account, and gets 5% interest. Who has more after 30 years is easy. But how much more?**
+
+![A snowball rolls down a hill and gets bigger and bigger. It is small after 2 years, larger after 10 and 20 years, and huge after 30 years. How many euros are in it?](snowball.svg)
+
+- **Level:** 1, from about 13 years old
+- **Economics:** interest, and interest on interest
+- **Java:** a `for` loop, a `while` loop, methods, and a chart
+- **You get:** a program with empty methods, and tests that check them
+
+Guess first: how much does your friend have after 30 years? Write it down.
+
+*Interest* is what a bank pays you, because it can use your money for a while. With 5% interest a year, you get €5 for every €100.
+
+## Step 1: the jar
+
+Open `exercises/src/main/java/jquanta/economics/exercises/level1/TheSnowball.java` and run it. It prints the interest on €600.
+
+An amount of money is a `Money` here, and not a `double`. It counts in whole cents, just like a real bank. You can do this with it:
+
+```java
+Money total = Money.ZERO;
+total = total.plus(Money.euros(600));
+total = total.times(2);
+```
+
+Finish `inAJar`. How much is in the jar after 30 years?
+
+<details>
+<summary>The answer</summary>
+
+30 × €600 = **€18,000**.
+
+</details>
+
+There is a test for this step. Open `TheSnowballTest`, remove the line with `@Disabled("Step 1: …")`, and run the test. Do the same in the next steps.
+
+## Step 2: the bank
+
+At the start of every year, your friend adds €600. At the end of the year, the bank adds interest on *everything* that is there. Finish `atTheBank`.
+
+<details>
+<summary>Hint</summary>
+
+Use a loop that goes through the years. In every year, two things happen, one after the other: first `total.plus(everyYear)`, and then the interest, `rate.on(total)`.
+
+</details>
+
+<details>
+<summary>The answer</summary>
+
+| After | At the bank, with 5% |
+|---|---|
+| 1 year | €630.00 |
+| 2 years | €1,291.50 |
+| 10 years | €7,924.08 |
+| 20 years | €20,831.56 |
+| 30 years | **€41,856.49** |
+
+Your friend also put in only €18,000. More than half of the money is interest!
+
+</details>
+
+After one year, the interest is €30. How much is it in year 30 alone? You can find out with two calls of your method.
+
+<details>
+<summary>The answer</summary>
+
+**€1,993.17**, more than three times as much as your friend puts in that year. The bank also pays interest on the interest of all earlier years. This is called *compound interest*.
+
+</details>
+
+## Step 3: see it grow
+
+Draw the jar, 2% and 5% in one chart, for 0 to 30 years. A chart wants plain numbers, and `amount()` gives you one:
+
+```java
+SimpleChart chart = new SimpleChart("€600 every year");
+chart.addPoint("In a jar", year, inAJar(EVERY_YEAR, year).amount());
+chart.show();
+```
+
+<details>
+<summary>What the chart should look like</summary>
+
+![The jar is a straight line up to 18,000 euros. The line of 2% is a bit higher, and the line of 5% bends up to almost 42,000 euros](savings_chart.png)
+
+</details>
+
+Now make a race of it. Replace `SimpleChart` with `BarRace`, and add the same points:
+
+```java
+BarRace race = new BarRace("€600 every year", "Year", "€");
+```
+
+<details>
+<summary>What the race should look like</summary>
+
+![Three bars in year 30: at 5% the longest one, then 2%, then the jar](race.png)
+
+</details>
+
+In the first years, you hardly see a difference. When do you see it well?
+
+## Step 4: how long until it doubles?
+
+You put €1000 in the bank once, and add nothing. After how many years do you have at least €2000? Finish `yearsToDouble`, and try 1%, 2%, 3%, 5%, 7% and 10%.
+
+<details>
+<summary>Hint</summary>
+
+You don't know how many years it takes, so a `while` loop fits better than a `for` loop. Keep going as long as `total.isLessThan(goal)`.
+
+</details>
+
+Look at your list. Do you see a trick to know the answer without a computer?
+
+<details>
+<summary>The answer</summary>
+
+| Interest | Doubled after | 70 ÷ percent |
+|---|---|---|
+| 1% | 70 years | 70 |
+| 2% | 36 years | 35 |
+| 3% | 24 years | 23 |
+| 5% | 15 years | 14 |
+| 7% | 11 years | 10 |
+| 10% | 8 years | 7 |
+
+Divide 70 by the percentage, and you are almost right. This is the *rule of 70*. It works for everything that grows by a percentage, such as prices or the number of people in a country.
+
+</details>
+
+## Step 5: Anna and Ben
+
+Anna saves €600 a year from age 15 to 25. Then Anna stops, and doesn't touch the money until age 65.
+
+Ben starts at 25, and saves €600 a year until 65. That is 40 years, four times as long as Anna.
+
+Who has more at 65? Guess first, and then finish `anna` and `ben`. Try 5% and 7%.
+
+<details>
+<summary>The answer</summary>
+
+| Interest | Anna put in €6,000 | Ben put in €24,000 |
+|---|---|---|
+| 0% | €6,000.00 | €24,000.00 |
+| 2% | €14,796.62 | €36,966.02 |
+| 5% | €55,785.42 | €76,103.88 |
+| 7% | **€132,825.85** | €128,165.83 |
+| 10% | **€476,068.97** | €292,111.24 |
+
+With 7% or more, ten early years are worth more than forty later years. With less interest, Ben wins.
+
+</details>
+
+So how important is it to start early? That depends on the interest. Be careful if somebody tells you this story with only one percentage.
+
+## Step 6: but what can you buy with it?
+
+Prices go up as well. Suppose that everything gets 2% more expensive every year. Then €41,856.49 in 30 years is worth less than it is today. Finish `inMoneyOfToday`. What are the savings worth? And the jar?
+
+<details>
+<summary>Hint</summary>
+
+`inflation.growth(years)` tells you how many times as expensive everything is.
+
+</details>
+
+<details>
+<summary>The answer</summary>
+
+| After 30 years | On paper | In money of today |
+|---|---|---|
+| Bank, 5% | €41,856.49 | €23,107.75 |
+| Bank, 1% | €21,079.63 | €11,637.45 |
+| Jar | €18,000.00 | €9,937.28 |
+
+With 1% interest, you get more euros every year, but you can buy less with them.
+
+</details>
+
+## How sure is this?
+
+- **Exact:** the calculation. A bank does it in the same way.
+- **Not real:** the same interest for 30 years. In October 2026, banks in the countries with the euro paid 0.32% on average on money that you can always take out. If you promised not to touch it for up to a year, it was 2.47%.
+- **Is there more than that?** People who own shares, small parts of companies, often earned more. In the United States it was 6.6% a year on average from 1900 to 2025, after inflation. But several times, shares there lost more than 70% of their value. An average tells you nothing about the years that you happen to get.
+- **Left out:** taxes, and what the bank asks for an account.
+
+## Extra challenges
+
+- **One cent.** You get 1 cent on day 0, and it doubles every day. How much is it after 30 days?
+- **The other side.** Interest also works against you. You borrow €1000 at 14%, and pay nothing back. How much do you owe after 10 years?
+- **Every month.** Some banks pay 1/12 of the interest every month. Is that better than once a year?
+- **A million.** After how many years with 5% does your friend have a million?
+
+<details>
+<summary>The answers</summary>
+
+- One cent: **€10,737,418.24**.
+- The debt: **€3,707.22**.
+- Every month: €1000 becomes €1,051.16 in a year, instead of €1,050. So it's a little better.
+- A million: after **90 years**.
+
+</details>
+
+Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-economics#for-parents-and-teachers).
+
+## Where the numbers come from
+
+- **What banks pay:** [Bank interest rate statistics, October 2026](https://www.ecb.europa.eu/press/stats/mfi/html/ecb.mir2612~27f1addf40.en.html), European Central Bank.
+- **Shares:** [Global Investment Returns Yearbook 2026](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf), UBS.
+
+**Next:** [Was everything cheaper in the past?](../2_cheaper_in_the_past/cheaper_in_the_past.md), about prices that really went up, in the Netherlands.

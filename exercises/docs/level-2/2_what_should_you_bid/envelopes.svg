@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="A guitar, and three closed envelopes with a bid in each. One of them is yours. The highest bid wins, but what does the winner pay?">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" text-anchor="middle" font-size="24" font-weight="bold">A guitar, and three secret bids</text>
+<g transform="translate(170 235) rotate(28)"><path d="M-8 -150H8V-20H-8Z" fill="#7a4b22"/><path d="M-14 -186H14L10 -150H-10Z" fill="#59616d"/><path d="M0 -40C38 -40 46 -12 34 10C62 28 60 100 0 100C-60 100 -62 28 -34 10C-46 -12 -38 -40 0 -40Z" fill="#d98200" stroke="#7a4b22" stroke-width="4"/><circle cy="18" r="17" fill="#3b2a1a"/><path d="M-20 68H20" stroke="#3b2a1a" stroke-width="7"/><path d="M-4 -170V66M0 -170V66M4 -170V66" stroke="#f4f7fb" stroke-width="1.5"/></g>
+<rect x="400" y="105" width="140" height="90" rx="6" fill="#fff" stroke="#c8452f" stroke-width="4"/><path d="M400 108L470 162L540 108" fill="none" stroke="#c8452f" stroke-width="4" stroke-linejoin="round"/><text x="470" y="185" text-anchor="middle" fill="#c8452f" font-weight="bold">You: € ?</text>
+<rect x="580" y="105" width="140" height="90" rx="6" fill="#fff" stroke="#59616d" stroke-width="4"/><path d="M580 108L650 162L720 108" fill="none" stroke="#59616d" stroke-width="4" stroke-linejoin="round"/><text x="650" y="185" text-anchor="middle" fill="#59616d" font-weight="bold">€ ?</text>
+<rect x="490" y="217" width="140" height="90" rx="6" fill="#fff" stroke="#59616d" stroke-width="4"/><path d="M490 220L560 274L630 220" fill="none" stroke="#59616d" stroke-width="4" stroke-linejoin="round"/><text x="560" y="297" text-anchor="middle" fill="#59616d" font-weight="bold">€ ?</text>
+<text x="560" y="352" text-anchor="middle" font-weight="bold">The highest bid wins.</text>
+<text x="560" y="382" text-anchor="middle">But what does the winner pay?</text>
+</svg>
