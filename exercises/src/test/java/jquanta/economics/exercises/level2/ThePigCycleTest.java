@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
 import jquanta.economics.money.Money;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -12,7 +11,6 @@ import org.junit.jupiter.api.Test;
  */
 public class ThePigCycleTest {
 
-    @Disabled("Step 2: remove this line")
     @Test
     public void testSimulate() {
         List<ThePigCycle.Year> years = ThePigCycle.simulate(ThePigCycle.CALM, 50, 3);

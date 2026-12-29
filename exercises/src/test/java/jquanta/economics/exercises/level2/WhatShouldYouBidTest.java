@@ -7,7 +7,6 @@ import java.util.Random;
 import jquanta.economics.auctions.Auction;
 import jquanta.economics.auctions.Sale;
 import jquanta.economics.money.Money;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -15,7 +14,6 @@ import org.junit.jupiter.api.Test;
  */
 public class WhatShouldYouBidTest {
 
-    @Disabled("Step 1: remove this line")
     @Test
     public void testProfit() {
         assertEquals(Money.euros(15), WhatShouldYouBid.profit(new Sale("Me", Money.euros(45))));
@@ -23,7 +21,6 @@ public class WhatShouldYouBidTest {
         assertEquals(Money.ZERO, WhatShouldYouBid.profit(new Sale("Player 1", Money.euros(45))));
     }
 
-    @Disabled("Step 1: remove this line")
     @Test
     public void testAverageProfit() {
         // Against one other player, a bid of €30 wins 30 times in 100, and then you win €30

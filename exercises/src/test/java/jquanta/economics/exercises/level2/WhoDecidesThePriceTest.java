@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import jquanta.economics.money.Money;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -12,7 +11,6 @@ import org.junit.jupiter.api.Test;
  */
 public class WhoDecidesThePriceTest {
 
-    @Disabled("Step 1: remove this line")
     @Test
     public void testDemand() {
         assertEquals(0, WhoDecidesThePrice.demand(Money.euros(101)));
@@ -20,7 +18,6 @@ public class WhoDecidesThePriceTest {
         assertEquals(12, WhoDecidesThePrice.demand(Money.euros(45)));
     }
 
-    @Disabled("Step 1: remove this line")
     @Test
     public void testSupply() {
         assertEquals(0, WhoDecidesThePrice.supply(Money.euros(19)));
@@ -28,7 +25,6 @@ public class WhoDecidesThePriceTest {
         assertEquals(12, WhoDecidesThePrice.supply(Money.euros(75)));
     }
 
-    @Disabled("Step 2: remove this line")
     @Test
     public void testBalance() {
         Money price = WhoDecidesThePrice.balance();

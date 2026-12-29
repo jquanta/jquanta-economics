@@ -1,16 +1,14 @@
 package jquanta.economics.exercises.level2;
 
+import java.util.ArrayList;
 import java.util.List;
+import jquanta.common.charts.SimpleChart;
 import jquanta.economics.markets.Demand;
+import jquanta.economics.markets.Market;
 import jquanta.economics.markets.Supply;
 import jquanta.economics.money.Money;
 
-/**
- * Exercise: why does the price of pigs go up and down, again and again?
- *
- * The assignment is in exercises/docs/level-2/3_the_pig_cycle. The method below that says TODO is yours to finish. After that, you
- * write the methods yourself.
- */
+/** Solution of the exercise in exercises/docs/level-2/3_the_pig_cycle/the_pig_cycle.md. */
 public class ThePigCycle {
 
     /** Nobody buys a pig for €270 or more. For every euro less, people buy 0.5 more (thousand pigs in a year). */
@@ -26,13 +24,74 @@ public class ThePigCycle {
     }
 
     public static void main(String[] args) {
-        System.out.println("With 50 thousand pigs, a pig costs " + PEOPLE.priceFor(50));
+        // Step 1
+        for (Supply farmers : List.of(CALM, QUICK, WILD)) {
+            Market market = new Market(PEOPLE, farmers);
+            System.out.println("Balance: " + market.balance() + ", " + market.sold(market.balance()));
+        }
 
-        // Your program starts here
+        // Steps 2 and 3
+        print("Calm", simulate(CALM, 50, 12));
+        print("Quick", simulate(QUICK, 50, 12));
+        print("Wild", simulate(WILD, 50, 12));
+        chart(12).show();
+
+        // Step 4
+        print("Quick, and they remember", simulate(QUICK, 50, 12, 0.5));
+        print("Wild, and they remember", simulate(WILD, 50, 12, 0.5));
+
+        // Step 5
+        List<Year> years = simulate(QUICK, 50, 21);
+        System.out.println("Always 1 (thousand) pigs: " + income(years, year -> 1));
+        System.out.println("More after a high price: " + income(years, year -> year.price().isMoreThan(Money.euros(150)) ? 2 : 0));
+        System.out.println("More after a low price: " + income(years, year -> year.price().isLessThan(Money.euros(150)) ? 2 : 0));
+    }
+
+    private static void print(String name, List<Year> years) {
+        System.out.println(name);
+        years.forEach(year -> System.out.printf("| %d | %.1f | %s |%n", year.number(), year.pigs(), year.price()));
     }
 
     /** Step 2: farmers look at the price of this year, and that decides how many pigs there are next year. */
     static List<Year> simulate(Supply farmers, double pigs, int years) {
-        return List.of(); // TODO
+        return simulate(farmers, pigs, years, 1);
+    }
+
+    /**
+     * Step 4: farmers expect a price, and move it a part of the way to the price of this year.
+     *
+     * @param part 1 if they only look at this year, and 0.5 if they go halfway
+     */
+    static List<Year> simulate(Supply farmers, double pigs, int years, double part) {
+        List<Year> result = new ArrayList<>();
+        Money expected = new Market(PEOPLE, farmers).balance();
+        for (int number = 1; number <= years; number++) {
+            Money price = PEOPLE.priceFor(pigs);
+            result.add(new Year(number, pigs, price));
+            expected = expected.plus(price.minus(expected).times(part));
+            pigs = farmers.at(expected);
+        }
+        return result;
+    }
+
+    /** Step 3: the price in every year, for the three kinds of farmers. */
+    static SimpleChart chart(int years) {
+        SimpleChart chart = new SimpleChart("What does a pig cost?");
+        chart.setXAxis("Year");
+        chart.setYAxis("Euros");
+        simulate(CALM, 50, years).forEach(year -> chart.addPoint("Calm farmers", year.number(), year.price().amount()));
+        simulate(QUICK, 50, years).forEach(year -> chart.addPoint("Quick farmers", year.number(), year.price().amount()));
+        simulate(WILD, 50, years).forEach(year -> chart.addPoint("Wild farmers", year.number(), year.price().amount()));
+        return chart;
+    }
+
+    /** Step 5: what one small farmer gets for all pigs, with a plan that looks at the year before. */
+    static Money income(List<Year> years, java.util.function.ToIntFunction<Year> plan) {
+        Money total = Money.ZERO;
+        for (int i = 1; i < years.size(); i++) {
+            int pigs = plan.applyAsInt(years.get(i - 1));
+            total = total.plus(years.get(i).price().times(pigs));
+        }
+        return total;
     }
 }
