@@ -18,6 +18,8 @@
 
 What do you ask, if you don't know what the other one will do?
 
+**Guess first:** later on this page, five people fish in the same lake. Everybody takes the number of nets that is best for themselves. How much fish do they catch together, compared with the most that is possible: **almost all of it**, **a bit more than half**, or **almost nothing**?
+
 ## Step 1: your best answer
 
 Work in `exercises/src/main/java/jquanta/economics/exercises/level3/SmartAndEverybodyLoses.java`. The table is in `STANDS`, and `STANDS.at(0, 1).first()` is what you earn in the first row and the second column. Rows and columns count from 0.
@@ -80,7 +82,7 @@ How often does a game have a stable place? Make 1,000,000 games with two choices
 | 1 | 75% |
 | 2 | 12.5% |
 
-John Nash proved in 1950 that there is always an equilibrium, if you may also choose by chance. For rock paper scissors, that is what everybody does: choose each of them once in three times.
+John Nash proved in 1950 that there is always an equilibrium, if you may also choose by chance. For rock paper scissors, you find it if both players choose each of the three once in three times, by chance.
 
 </details>
 
@@ -131,7 +133,7 @@ The others see that, of course. Let the five take turns. In every turn, somebody
 | 5 | 20 | 2000 kg | 56% |
 | 11 | 10 | 1100 kg | 31% |
 
-With five people, everybody gets 400 kg instead of 720. All of them have more nets, and all of them have less fish.
+So five people catch **a bit more than half** of what is possible. Everybody gets 400 kg instead of 720. All of them have more nets, and all of them have less fish.
 
 The person who puts in one more net gets all the extra fish, but the loss is for everybody. The more people there are, the less you notice your own damage.
 
@@ -163,34 +165,59 @@ Which fee makes everybody choose 12 nets, without any promise?
 
 This is the idea behind a price for CO₂. Who causes damage to others, pays for it, and then thinks about it.
 
-A fee is not the only way. Elinor Ostrom visited people who had shared a forest, water or fish for hundreds of years, without a disaster. They made their own rules, and checked each other. Ostrom got the Nobel Prize in 2009, as the first woman in economics.
+A fee is not the only way. Elinor Ostrom visited people who had shared a forest, water or fish for a very long time, without a disaster. They made their own rules, and checked each other. Ostrom got the Nobel Prize in 2009, as the first woman in economics.
 
 ## How sure is this?
 
-- **Proved:** the equilibria. In these games, nobody can do better alone.
-- **Our choice:** the ice cream, and the lake with its 120. In a real lake, there is another problem as well: if you catch too many fish this year, fewer fish are born for the next year.
-- **Not true for everybody:** real people are often nicer than this. Some keep a promise, even if it costs them something.
-- **Only one time:** the stands and the fishers play once, and never think of tomorrow. That changes a lot. It is what the next exercise is about.
+- **Exact:** the stable places. In these games, nobody can do better by changing alone.
+- **By chance:** step 3. But with 1,000,000 games, the percentages hardly change.
+- **From real sources:** the cod near Newfoundland, and the villages of Elinor Ostrom.
+- **Our choice:** what the ice cream stands earn, and the lake with its 120.
+
+**Left out:**
+
+- **Next year.** If you catch too many fish this year, fewer fish are born for the next year. In the extra challenges, you can try that.
+- **Nice people.** Real people often keep a promise, even if it costs them something.
+- **Tomorrow.** The stands and the fishers play only once. If you meet each other again, that changes a lot. It is what the next exercise is about.
+
+So the 56% is only for this lake. But the idea is the same for every lake: if you get all of the extra fish and only a part of the damage, you take too much.
 
 ## Extra challenges
 
-- **Three prices.** Give the stands a third choice, such as €2.75. Choose numbers that make sense. Where do they end up?
+- **Three prices.** Give the stands a third choice, €2.75, between the other two. Choose numbers that make sense. Where do they end up?
 - **Find the formula.** With *n* people and no fee, how many nets does everybody take? Look at the table of step 5.
-- **A lake that lives.** Let the fish have young every year: the fewer fish are left, the fewer new ones come. When is the lake empty?
+- **A lake that lives.** There is room for 8000 kg of fish in a lake, and it starts full. Every year, each net catches 0.5% of the fish. After that, new fish come: 0.5 × left × (1 − left ÷ 8000) kg, where *left* is what is still in the lake. What happens in 50 years with 40, 60 and 100 nets?
 
 <details>
-<summary>The answer to the formula</summary>
+<summary>The answers</summary>
 
-120 ÷ (n + 1). With 5 people, that is 20.
+- **Three prices:** with our numbers, both end at **€2.50** again. If you are always a bit cheaper than the other one, you get more customers, so the price goes down step by step. This is our table, with what *you* earn:
+
+| | €3 | €2.75 | €2.50 |
+|---|---|---|---|
+| **You: €3** | €300 | €150 | €100 |
+| **You: €2.75** | €420 | €250 | €150 |
+| **You: €2.50** | €400 | €300 | €200 |
+
+- **Find the formula:** 120 ÷ (n + 1). With 5 people, that is 20.
+- **A lake that lives:** the first year tells you the wrong story! The more nets, the more fish in year 1, but not later:
+
+| Nets | Year 1 | Year 10 | Year 50 |
+|---|---|---|---|
+| 40 | 1600 kg | 1047 kg | 1000 kg |
+| 60 | 2400 kg | 934 kg | 521 kg |
+| 100 | 4000 kg | 179 kg | 0 kg |
+
+With 40 nets, you can catch 1000 kg every year, for ever. No other number of nets gives you more in the end. From 67 nets, the lake slowly becomes empty.
 
 </details>
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-economics#for-parents-and-teachers).
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The cod:** [Cod moratorium](https://www.heritage.nf.ca/articles/economy/moratorium.php), Heritage Newfoundland and Labrador.
-- **Elinor Ostrom:** [the Nobel Prize of 2009](https://nobelprize.org/prizes/economic-sciences/2009/popular-information).
+- **Elinor Ostrom:** [the Nobel Prize of 2009](https://nobelprize.org/prizes/economic-sciences/2009/popular-information), and [all women with a Nobel Prize](https://www.nobelprize.org/prizes/lists/nobel-prize-awarded-women/).
 - **Equilibria:** [Nash equilibrium](https://en.wikipedia.org/wiki/Nash_equilibrium) on Wikipedia.
 
 **Next:** [Is it smart to be nice?](../2_is_it_smart_to_be_nice/is_it_smart_to_be_nice.md), about the same choice, but 200 times.

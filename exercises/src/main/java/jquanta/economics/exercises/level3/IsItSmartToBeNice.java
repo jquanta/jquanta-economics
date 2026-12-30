@@ -52,6 +52,19 @@ public class IsItSmartToBeNice {
             System.out.printf("Temptation %.2f: %.0f%% cooperate after 100 steps, %.0f%% after 200%n", temptation,
                     100 * cooperating(temptation, 100), 100 * cooperating(temptation, 200));
         }
+
+        // Extra challenges
+        Map<String, Strategy> seven = new LinkedHashMap<>(all);
+        seven.put("Sneaky grudger", lastRound(all.get("Grudger")));
+        print("With a grudger that defects in the last round", tournament(seven, NEVER, 200, random));
+        Match sneaky = Match.play(seven.get("Sneaky grudger"), seven.get("Sneaky grudger"), ROUNDS);
+        System.out.println("Two sneaky grudgers: " + sneaky.firstPoints() + " points each");
+        Map<String, Strategy> two = only(all, "Always defect", "Tit for tat");
+        for (double nice : new double[] {0.002, 0.003, 0.05}) {
+            System.out.printf("%.1f%% tit for tat: %.1f%% after 5000 generations%n", 100 * nice,
+                    100 * evolve(two, new double[] {1 - nice, nice}, 5000, NEVER, random).get("Tit for tat").getLast());
+        }
+        System.out.printf("A town that starts by chance: %.0f%% cooperate%n", 100 * cooperating(byChance(random), 1.85, 200));
     }
 
     /** Step 1: six plans. */
@@ -115,6 +128,14 @@ public class IsItSmartToBeNice {
 
     /** Step 5: a plan that gets more points than the average is copied, and a plan that gets fewer disappears. */
     static Map<String, List<Double>> evolve(Map<String, Strategy> players, int generations, Probability mistake, Random random) {
+        double[] same = new double[players.size()];
+        java.util.Arrays.fill(same, 1.0 / same.length);
+        return evolve(players, same, generations, mistake, random);
+    }
+
+    /** The same, if you choose how many people have each plan at the start. */
+    static Map<String, List<Double>> evolve(Map<String, Strategy> players, double[] start, int generations, Probability mistake,
+            Random random) {
         List<String> names = List.copyOf(players.keySet());
         int size = names.size();
         double[][] points = new double[size][size];
@@ -123,8 +144,7 @@ public class IsItSmartToBeNice {
                 points[i][j] = average(players.get(names.get(i)), players.get(names.get(j)), mistake, random);
             }
         }
-        double[] shares = new double[size];
-        java.util.Arrays.fill(shares, 1.0 / size);
+        double[] shares = start.clone();
         Map<String, List<Double>> history = new LinkedHashMap<>();
         names.forEach(name -> history.put(name, new ArrayList<>()));
         for (int generation = 0; generation <= generations; generation++) {
@@ -205,9 +225,15 @@ public class IsItSmartToBeNice {
 
     /** The part of the town that cooperates, after so many steps. */
     static double cooperating(double temptation, int steps) {
-        int size = 99;
-        double[][] now = new double[size][size];
-        now[49][49] = 1;
+        double[][] start = new double[99][99];
+        start[49][49] = 1;
+        return cooperating(start, temptation, steps);
+    }
+
+    /** The same for another start. */
+    static double cooperating(double[][] start, double temptation, int steps) {
+        int size = start.length;
+        double[][] now = start;
         for (int step = 0; step < steps; step++) {
             double[][] before = now;
             Town town = (r, c) -> r < 0 || c < 0 || r >= size || c >= size ? -1 : before[r][c];
@@ -220,5 +246,21 @@ public class IsItSmartToBeNice {
         }
         long defectors = java.util.Arrays.stream(now).flatMapToDouble(java.util.Arrays::stream).filter(cell -> cell == 1).count();
         return 1 - defectors / (double) (size * size);
+    }
+
+    /** Extra: the same plan, but it always defects in the last round. */
+    static Strategy lastRound(Strategy plan) {
+        return (mine, theirs) -> mine.size() == ROUNDS - 1 ? DEFECT : plan.next(mine, theirs);
+    }
+
+    /** Extra: a town in which half of the people cooperate at the start. */
+    static double[][] byChance(Random random) {
+        double[][] town = new double[99][99];
+        for (double[] row : town) {
+            for (int column = 0; column < row.length; column++) {
+                row[column] = random.nextInt(2);
+            }
+        }
+        return town;
     }
 }

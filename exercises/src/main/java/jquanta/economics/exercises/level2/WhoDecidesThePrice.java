@@ -23,6 +23,8 @@ public class WhoDecidesThePrice {
     /** Nobody shouts a price above this. */
     static final Money HIGHEST_SHOUT = Money.euros(120);
     static final int SHOUTS = 2000;
+    /** Extra: smart people don't shout a price that is so much worse than the average of yesterday. */
+    static final Money WORSE = Money.euros(10);
 
     /**
      * One bike that was sold.
@@ -72,6 +74,14 @@ public class WhoDecidesThePrice {
         System.out.println("With hardly any more bikes: from " + fixedBefore.balance() + " to " + fixed.balance());
         Market tax = new Market(manyBikes().demand(), new Supply(Money.euros(40), 0.2));
         System.out.println("A tax of €20 for the seller: " + tax.balance() + ", " + tax.sold(tax.balance()));
+
+        // Extra challenges
+        for (Money most : BUYERS) {
+            System.out.println("One boss asks " + most + ": " + profitOfBoss(most));
+        }
+        Money lowest = Money.euros(80);
+        System.out.println("At least €80: " + demand(lowest) + " want a bike, " + supply(lowest) + " are for sale");
+        System.out.println("Smart people, day 2: " + smartPeople(20_000, 2, random));
     }
 
     /** Step 1: how many buyers want a bike at this price? */
@@ -134,6 +144,15 @@ public class WhoDecidesThePrice {
 
     /** Step 4: everybody shouts random prices, and everybody hears the best offers. */
     static List<Trade> outLoud(Random random) {
+        return outLoud(random, null);
+    }
+
+    /**
+     * The same, but people know the average price of yesterday. Nobody shouts a price that is more than €10 worse for them.
+     *
+     * @param yesterday null if they don't know it
+     */
+    static List<Trade> outLoud(Random random, Money yesterday) {
         List<Money> buyers = new ArrayList<>(BUYERS);
         List<Money> sellers = new ArrayList<>(SELLERS);
         List<Trade> trades = new ArrayList<>();
@@ -146,7 +165,8 @@ public class WhoDecidesThePrice {
             Money price = null;
             if (random.nextBoolean()) {
                 Money buyer = buyers.get(random.nextInt(buyers.size()));
-                Money offer = between(Money.ZERO, buyer, random);
+                Money most = yesterday == null ? buyer : lowest(buyer, yesterday.plus(WORSE));
+                Money offer = between(Money.ZERO, most, random);
                 if (ask != null && !offer.isLessThan(ask)) {
                     price = ask;
                     bidder = buyer;
@@ -156,7 +176,8 @@ public class WhoDecidesThePrice {
                 }
             } else {
                 Money seller = sellers.get(random.nextInt(sellers.size()));
-                Money offer = between(seller, HIGHEST_SHOUT, random);
+                Money least = yesterday == null ? seller : highest(seller, yesterday.minus(WORSE));
+                Money offer = between(least, HIGHEST_SHOUT, random);
                 if (bid != null && !offer.isMoreThan(bid)) {
                     price = bid;
                     asker = seller;
@@ -236,5 +257,41 @@ public class WhoDecidesThePrice {
     /** Step 6: the same market as two straight lines. */
     static Market manyBikes() {
         return new Market(new Demand(Money.euros(100), 0.2), new Supply(Money.euros(20), 0.2));
+    }
+
+    private static Money lowest(Money one, Money other) {
+        return one.isLessThan(other) ? one : other;
+    }
+
+    private static Money highest(Money one, Money other) {
+        return one.isMoreThan(other) ? one : other;
+    }
+
+    /** Extra: what one shop earns with all bikes, if it asks one price. It sells the bikes that cost the least first. */
+    static Money profitOfBoss(Money price) {
+        Money profit = Money.ZERO;
+        for (int i = 0; i < demand(price); i++) {
+            profit = profit.plus(price).minus(SELLERS.get(i));
+        }
+        return profit;
+    }
+
+    static Money averagePrice(List<Trade> trades) {
+        Money sum = Money.ZERO;
+        for (Trade trade : trades) {
+            sum = sum.plus(trade.price());
+        }
+        return sum.times(1.0 / trades.size());
+    }
+
+    /** Extra: an average day if everybody knows the average price of the day before. */
+    static Average smartPeople(int times, int day, Random random) {
+        return average(times, () -> {
+            List<Trade> trades = outLoud(random);
+            for (int i = 2; i <= day; i++) {
+                trades = outLoud(random, averagePrice(trades));
+            }
+            return trades;
+        });
     }
 }

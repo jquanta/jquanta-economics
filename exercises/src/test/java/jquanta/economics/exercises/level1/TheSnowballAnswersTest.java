@@ -70,4 +70,17 @@ public class TheSnowballAnswersTest {
         assertNotNull(chart(30));
         assertNotNull(race(30));
     }
+
+    /** The wrong answers of the guess: 5% once, and interest only on the money that you put in. */
+    @Test
+    public void testGuess() {
+        assertEquals("€18,900.00", FIVE.after(inAJar(EVERY_YEAR, 30), 1).toString());
+        assertEquals("€31,950.00", onlyOnYourOwnMoney(EVERY_YEAR, FIVE, 30).toString());
+    }
+
+    @Test
+    public void testWhereAnnaWins() {
+        assertEquals(6.79, percentWhereAnnaWins(), 1e-9);
+        assertTrue(anna(rate(6.78)).isLessThan(ben(rate(6.78))));
+    }
 }

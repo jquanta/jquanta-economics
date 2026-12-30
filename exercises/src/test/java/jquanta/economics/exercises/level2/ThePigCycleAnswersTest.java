@@ -49,4 +49,10 @@ public class ThePigCycleAnswersTest {
         assertEquals(Money.euros(2600), income(years, year -> year.price().isMoreThan(Money.euros(150)) ? 2 : 0));
         assertEquals(Money.euros(3400), income(years, year -> year.price().isLessThan(Money.euros(150)) ? 2 : 0));
     }
+
+    @Test
+    public void testExtraChallenges() {
+        assertEquals(List.of("170", "150", "130", "150", "170", "150", "130", "150"), prices(simulateTwoYearsLate(QUICK, 50, 8)));
+        assertEquals(List.of("170", "138", "157", "146", "153", "148"), prices(simulateWithSmart(WILD, 0.25, 50, 6)));
+    }
 }

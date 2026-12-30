@@ -9,9 +9,9 @@
 - **Java:** a `for` loop, a `while` loop, methods, and a chart
 - **You get:** a program with empty methods, and tests that check them
 
-Guess first: how much does your friend have after 30 years? Write it down.
-
 *Interest* is what a bank pays you, because it can use your money for a while. With 5% interest a year, you get €5 for every €100.
+
+**Guess first:** how much does your friend have after 30 years: about **€19,000**, **€32,000** or **€42,000**?
 
 ## Step 1: the jar
 
@@ -58,7 +58,12 @@ Use a loop that goes through the years. In every year, two things happen, one af
 | 20 years | €20,831.56 |
 | 30 years | **€41,856.49** |
 
-Your friend also put in only €18,000. More than half of the money is interest!
+So it's about **€42,000**. Your friend also put in only €18,000. More than half of the money is interest!
+
+Was your guess lower? Then you probably made one of these mistakes:
+
+- **€19,000:** that is 5% of €18,000, added only once. But your friend gets interest every year.
+- **€32,000:** that is interest every year, but only on the money that your friend put in.
 
 </details>
 
@@ -138,7 +143,7 @@ Anna saves €600 a year from age 15 to 25. Then Anna stops, and doesn't touch t
 
 Ben starts at 25, and saves €600 a year until 65. That is 40 years, four times as long as Anna.
 
-Who has more at 65? Guess first, and then finish `anna` and `ben`. Try 5% and 7%.
+Who has more at 65? What do you think? Then finish `anna` and `ben`. Try 5% and 7%.
 
 <details>
 <summary>The answer</summary>
@@ -151,7 +156,7 @@ Who has more at 65? Guess first, and then finish `anna` and `ben`. Try 5% and 7%
 | 7% | **€132,825.85** | €128,165.83 |
 | 10% | **€476,068.97** | €292,111.24 |
 
-With 7% or more, ten early years are worth more than forty later years. With less interest, Ben wins.
+With 7% or more, Anna's ten early years are worth more than Ben's forty later years. With 5% or less, Ben wins.
 
 </details>
 
@@ -184,9 +189,16 @@ With 1% interest, you get more euros every year, but you can buy less with them.
 ## How sure is this?
 
 - **Exact:** the calculation. A bank does it in the same way.
-- **Not real:** the same interest for 30 years. In October 2026, banks in the countries with the euro paid 0.32% on average on money that you can always take out. If you promised not to touch it for up to a year, it was 2.47%.
-- **Is there more than that?** People who own shares, small parts of companies, often earned more. In the United States it was 6.6% a year on average from 1900 to 2025, after inflation. But several times, shares there lost more than 70% of their value. An average tells you nothing about the years that you happen to get.
-- **Left out:** taxes, and what the bank asks for an account.
+- **From real sources:** what banks in the countries with the euro really paid in October 2026. It was 0.32% on average for money that you can always take out. If you promised not to touch it for up to a year, it was 2.47%.
+- **Our choice:** €600 a year, 5% interest, and prices that go up by 2% a year.
+
+**Left out:**
+
+- **Interest that changes.** It goes up and down, and nobody knows what it will be in 30 years.
+- **Taxes,** and what the bank asks for an account.
+- **Shares.** These are small parts of companies. In the United States, they earned 6.6% a year on average from 1900 to 2025, after inflation. But an average tells you nothing about the years that you happen to get. After the crash of 1929, the shares of 30 large companies lost 89% of their value in less than three years.
+
+So the €42,000 is not a promise. With 2% interest, it's only €24,827.68. What you can trust is the idea: interest on interest grows faster and faster.
 
 ## Extra challenges
 
@@ -194,6 +206,7 @@ With 1% interest, you get more euros every year, but you can buy less with them.
 - **The other side.** Interest also works against you. You borrow €1000 at 14%, and pay nothing back. How much do you owe after 10 years?
 - **Every month.** Some banks pay 1/12 of the interest every month. Is that better than once a year?
 - **A million.** After how many years with 5% does your friend have a million?
+- **As much as each other.** With 5% Ben has more, and with 7% Anna. From which interest does Anna have more? Let your program try every percentage, in steps of 0.01.
 
 <details>
 <summary>The answers</summary>
@@ -202,14 +215,16 @@ With 1% interest, you get more euros every year, but you can buy less with them.
 - The debt: **€3,707.22**.
 - Every month: €1000 becomes €1,051.16 in a year, instead of €1,050. So it's a little better.
 - A million: after **90 years**.
+- As much as each other: Anna has more from **6.79%**.
 
 </details>
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-economics#for-parents-and-teachers).
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-## Where the numbers come from
+## Where this comes from
 
 - **What banks pay:** [Bank interest rate statistics, October 2026](https://www.ecb.europa.eu/press/stats/mfi/html/ecb.mir2612~27f1addf40.en.html), European Central Bank.
 - **Shares:** [Global Investment Returns Yearbook 2026](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf), UBS.
+- **The crash:** [Wall Street crash of 1929](https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929) on Wikipedia.
 
 **Next:** [Was everything cheaper in the past?](../2_cheaper_in_the_past/cheaper_in_the_past.md), about prices that really went up, in the Netherlands.

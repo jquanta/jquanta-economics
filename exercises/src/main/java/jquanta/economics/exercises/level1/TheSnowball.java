@@ -22,6 +22,7 @@ public class TheSnowball {
         }
         Money interestInLastYear = atTheBank(EVERY_YEAR, five, 30).minus(atTheBank(EVERY_YEAR, five, 29)).minus(EVERY_YEAR);
         System.out.println("Interest in year 30: " + interestInLastYear);
+        System.out.println("Without interest on interest: " + onlyOnYourOwnMoney(EVERY_YEAR, five, 30));
 
         // Step 3
         chart(30).show();
@@ -53,6 +54,7 @@ public class TheSnowball {
         System.out.println("A debt of €1,000 at 14%, after 10 years: " + credit.after(Money.euros(1000), 10));
         Money monthly = Money.euros(1000).times(Math.pow(1 + 0.05 / 12, 12));
         System.out.println("€1,000 at 5% in one year: " + five.after(Money.euros(1000), 1) + ", with interest every month: " + monthly);
+        System.out.printf("Anna wins from %.2f%%%n", percentWhereAnnaWins());
         System.out.println("Millionaire at 5% after " + yearsUntil(Money.euros(1_000_000), five) + " years");
     }
 
@@ -135,5 +137,23 @@ public class TheSnowball {
             years++;
         }
         return years;
+    }
+
+    /** Step 2: what you would have if the bank only paid interest on the money that you put in yourself. */
+    static Money onlyOnYourOwnMoney(Money everyYear, InterestRate rate, int years) {
+        Money interest = Money.ZERO;
+        for (int year = 1; year <= years; year++) {
+            interest = interest.plus(rate.on(everyYear.times(year)));
+        }
+        return everyYear.times(years).plus(interest);
+    }
+
+    /** Extra: the lowest interest, in steps of 0.01%, with which Anna has at least as much as Ben. */
+    static double percentWhereAnnaWins() {
+        int hundredths = 0;
+        while (anna(InterestRate.ofPercent(hundredths / 100.0)).isLessThan(ben(InterestRate.ofPercent(hundredths / 100.0)))) {
+            hundredths++;
+        }
+        return hundredths / 100.0;
     }
 }

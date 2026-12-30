@@ -13,6 +13,8 @@ About a hundred years ago, people in Germany and the United States saw something
 
 A pig needs time. From the start, it's almost four months until it is born, and then about six months until it is sold. So a farmer must decide long before knowing the price.
 
+**Guess first:** some farmers react a lot to the price, and others only a little. With which farmers does the market become calm again: with those who react **a lot**, with those who react **only a little**, or with **both**?
+
 ## Step 1: a market that is calm
 
 Open `exercises/src/main/java/jquanta/economics/exercises/level2/ThePigCycle.java`. `PEOPLE` buy pigs, and there are three kinds of farmers: `CALM`, `QUICK` and `WILD`. What is the difference between them? Look at the numbers.
@@ -62,7 +64,7 @@ One bad year, and the price goes up and down for years. But every time, it's a b
 
 ## Step 3: quick and wild
 
-Now try the quick and the wild farmers. Guess first: will it become calm sooner, because they react more? Draw all three in one chart, for 12 years.
+Now try the quick and the wild farmers. They react more, so will it become calm sooner? Draw all three in one chart, for 12 years.
 
 <details>
 <summary>What the chart should look like</summary>
@@ -77,7 +79,7 @@ Now try the quick and the wild farmers. Guess first: will it become calm sooner,
 - **Quick:** €170, €130, €170, €130, for ever.
 - **Wild:** €170, €126, €179, €115, €191, €100 … The waves get larger and larger. In year 11, there are no pigs at all, and the price is €270.
 
-The market is only calm if farmers react *less* than the people who buy. For every euro, people buy 0.5 thousand pigs more or less. Calm farmers change their number by 0.4, quick ones by 0.5, and wild ones by 0.6.
+So the market only becomes calm with farmers who react **only a little**: less than the people who buy. For every euro, people buy 0.5 thousand pigs more or less. Calm farmers change their number by 0.4, quick ones by 0.5, and wild ones by 0.6.
 
 </details>
 
@@ -140,23 +142,38 @@ Then many of them do the opposite, and the waves disappear. And then your plan b
 
 ## How sure is this?
 
-- **Real:** the wave. In Germany, it took about four years from one top to the next, for a very long time. Newer research finds a bit more than three years.
-- **Wrong in our model:** a wave takes exactly two years here, because farmers are one year too late. The real one takes longer. So farmers do more than look at the price of today: they remember, they wait, and they first need more mother pigs.
-- **Our choice:** all numbers. We chose them so that you see the three kinds of waves.
-- **Left out:** what food for the pigs costs, trade with other countries, and pork in a freezer.
+- **Exact:** the prices in the tables. There is no luck in this model.
+- **From real sources:** how long a pig needs, and how long the real waves were. In Germany, it took about four years from one top to the next, for a very long time. For the United States, two researchers found about 3.2 years in 1981.
+- **Our choice:** all other numbers. We chose them so that you see the three kinds of waves.
+
+**Left out:**
+
+- **What farmers really do.** They look at more than the price of today: they remember, they wait, and they first need more mother pigs.
+- **The rest of the world:** what food for the pigs costs, trade with other countries, and pork in a freezer.
+
+You can see that something is missing. In our model, a wave takes exactly two years, because farmers are one year too late. A real one took three to four. So the model explains *why* there are waves, but not how long they are.
 
 ## Extra challenges
 
 - **Two years late.** Let farmers look at the price of *two* years ago. How long is a wave now?
-- **Some are smart.** One of four farmers does the opposite, and the others are wild. Is that enough to stop the waves?
+- **Some are smart.** One of four farmers does the opposite, and the others are wild. If the price is €20 above €150, the smart ones act as if it's €20 below. Is that enough to stop the waves?
 - **Other waves.** Many people study to be a teacher when there are too few teachers. What happens some years later? Which numbers would you need for a model?
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-economics#for-parents-and-teachers).
+<details>
+<summary>The answers</summary>
+
+- **Two years late:** with quick farmers, the price is €170, €150, €130, €150, and then €170 again. So a wave takes **four years**. That is as long as the real one in Germany! But be careful: it doesn't prove that real farmers look at the price of two years ago.
+- **Some are smart:** yes. The price is €170, €138, €157, €146, €153, €148 … Every wave is smaller than the one before.
+- **Other waves:** some years later, there can be too many teachers. Then few people start to study, and it begins again. You need to know how long the study takes, how many more people start when there are too few teachers, and how many teachers stop every year.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The model:** [Cobweb cycles](https://encyclopedia.com/social-sciences/applied-and-social-sciences-magazines/cobweb-cycles), Encyclopedia.com, and [Cobweb model](https://en.wikipedia.org/wiki/Cobweb_model) on Wikipedia.
-- **Four years in Germany:** [On the centenary of the German hog cycle](https://ideas.repec.org/a/oup/erevae/v41y2014i1p47-61.html), Parker and Shonkwiler (2014). **A bit more than three:** [newer research](https://ageconsearch.umn.edu/record/279384).
+- **Four years in Germany:** [On the centenary of the German hog cycle](https://ideas.repec.org/a/oup/erevae/v41y2014i1p47-61.html), Parker and Shonkwiler (2014). **About 3.2 in the United States:** [The hog cycle revisited](https://ageconsearch.umn.edu/record/279384), Spreen and Shonkwiler (1981).
 - **How long a pig needs:** [Life cycle of a market pig](https://porkcheckoff.org/pork-branding/facts-statistics/life-cycle-of-a-market-pig/), Pork Checkoff.
 
 **Next:** [How can everybody be smart, and everybody lose?](../../level-3/1_smart_and_everybody_loses/smart_and_everybody_loses.md), about ice cream, and an empty lake.

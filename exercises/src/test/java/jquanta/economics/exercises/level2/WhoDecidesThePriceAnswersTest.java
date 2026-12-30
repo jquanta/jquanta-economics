@@ -98,4 +98,44 @@ public class WhoDecidesThePriceAnswersTest {
         assertEquals(Money.euros(70), tax.balance());
         assertEquals(6, tax.sold(tax.balance()), 1e-9);
     }
+
+    @Test
+    public void testOneBoss() {
+        int[][] table = {{80, 250}, {75, 255}, {70, 245}, {60, 180}};
+        for (int[] row : table) {
+            assertEquals(Money.euros(row[1]), profitOfBoss(Money.euros(row[0])));
+        }
+        for (Money price : BUYERS) {
+            assertFalse(profitOfBoss(price).isMoreThan(Money.euros(255)));
+        }
+        assertEquals(6, demand(Money.euros(75)));
+        // What the six buyers win, and the boss
+        Money buyers = Money.ZERO;
+        for (Money most : BUYERS.subList(0, 6)) {
+            buyers = buyers.plus(most.minus(Money.euros(75)));
+        }
+        assertEquals(Money.euros(330), buyers.plus(profitOfBoss(Money.euros(75))));
+    }
+
+    @Test
+    public void testLowestPrice() {
+        assertEquals(5, demand(Money.euros(80)));
+        assertEquals(12, supply(Money.euros(80)));
+        // The five cheapest sellers and the five richest buyers
+        Money gain = Money.ZERO;
+        for (int i = 0; i < 5; i++) {
+            gain = gain.plus(BUYERS.get(i)).minus(SELLERS.get(i));
+        }
+        assertEquals(Money.euros(300), gain);
+    }
+
+    @Test
+    public void testSmartPeople() {
+        Average average = smartPeople(DAYS, 2, new Random(1));
+
+        assertEquals(8.9, average.trades(), 0.1);
+        assertEquals(60, average.price(), 0.5);
+        assertEquals(5.5, average.spread(), 0.3);
+        assertEquals(99, 100 * average.gain() / 360, 1);
+    }
 }

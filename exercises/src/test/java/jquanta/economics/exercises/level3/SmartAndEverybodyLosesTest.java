@@ -69,4 +69,38 @@ public class SmartAndEverybodyLosesTest {
         assertEquals(144, fish(nets, 0) - 48 * 12);
         assertEquals(576, 48 * 60 / 5);
     }
+
+    @Test
+    public void testThreePrices() {
+        assertEquals(List.of(new Place(2, 2)), stable(THREE_PRICES));
+        assertEquals(1, bestRow(THREE_PRICES, 0), "One step cheaper");
+        assertEquals(2, bestRow(THREE_PRICES, 1), "One step cheaper");
+    }
+
+    /** 120 / (n + 1), as long as that is a whole number. */
+    @Test
+    public void testFormula() {
+        for (int fishers : new int[] {1, 2, 3, 4, 5, 7, 9, 11}) {
+            assertEquals(120 / (fishers + 1), untilNobodyChanges(fishers, 0)[0]);
+        }
+    }
+
+    @Test
+    public void testLivingLake() {
+        assertEquals(1600, livingLake(40, 1).getLast(), 0.5);
+        assertEquals(1047, livingLake(40, 10).getLast(), 0.5);
+        assertEquals(1000, livingLake(40, 50).getLast(), 0.5);
+        assertEquals(0, livingLake(100, 50).getLast(), 0.5);
+        assertEquals(2400, livingLake(60, 1).getLast(), 0.5);
+        assertEquals(934, livingLake(60, 10).getLast(), 0.5);
+        assertEquals(521, livingLake(60, 50).getLast(), 0.5);
+        assertEquals(4000, livingLake(100, 1).getLast(), 0.5);
+        assertEquals(179, livingLake(100, 10).getLast(), 0.5);
+        assertEquals(10, livingLake(100, 20).getLast(), 1);
+        for (int nets = 1; nets <= 120; nets++) {
+            double last = livingLake(nets, 3000).getLast();
+            assertTrue(last <= 1000.5, nets + " nets");
+            assertEquals(nets < 67, last > 1, nets + " nets");
+        }
+    }
 }

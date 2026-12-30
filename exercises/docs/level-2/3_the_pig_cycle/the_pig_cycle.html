@@ -2,14 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Why does the price of pigs go up and down?</title>
   <style>
-code{white-space: pre-wrap;}
+
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 
 ul.task-list[class]{list-style: none;}
@@ -19,10 +29,10 @@ width: 0.8em;
 margin: 0 0.8em 0.2em -1.6em;
 vertical-align: middle;
 }
-.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -84,7 +94,27 @@ code span.st { color: #4070a0; }
 code span.va { color: #19177c; } 
 code span.vs { color: #4070a0; } 
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
-</style>
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
   <style type="text/css">
 :root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
 :root[data-theme="light"] { color-scheme: light; }
@@ -150,6 +180,10 @@ a wave, again and again. Three economists explained it in the same year,
 <p>A pig needs time. From the start, it&#39;s almost four months until it is
 born, and then about six months until it is sold. So a farmer must
 decide long before knowing the price.</p>
+<p><strong>Guess first:</strong> some farmers react a lot to the price,
+and others only a little. With which farmers does the market become calm
+again: with those who react <strong>a lot</strong>, with those who react
+<strong>only a little</strong>, or with <strong>both</strong>?</p>
 <h2 id="step-1-a-market-that-is-calm">Step 1: a market that is calm</h2>
 <p>Open
 <code>exercises/src/main/java/jquanta/economics/exercises/level2/ThePigCycle.java</code>.
@@ -188,39 +222,39 @@ to the price in the next years?</p>
 
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>Year</th>
 <th>Pigs (thousand)</th>
 <th>Price</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>1</td>
 <td>50.0</td>
 <td>€170</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2</td>
 <td>68.0</td>
 <td>€134</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>3</td>
 <td>53.6</td>
 <td>€163</td>
 </tr>
-<tr class="even">
+<tr>
 <td>4</td>
 <td>65.1</td>
 <td>€140</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>5</td>
 <td>55.9</td>
 <td>€158</td>
 </tr>
-<tr class="even">
+<tr>
 <td>6</td>
 <td>63.3</td>
 <td>€143</td>
@@ -232,9 +266,8 @@ time, it&#39;s a bit less. In the end, it&#39;s €150 again.</p>
 </details>
 
 <h2 id="step-3-quick-and-wild">Step 3: quick and wild</h2>
-<p>Now try the quick and the wild farmers. Guess first: will it become
-calm sooner, because they react more? Draw all three in one chart, for
-12 years.</p>
+<p>Now try the quick and the wild farmers. They react more, so will it
+become calm sooner? Draw all three in one chart, for 12 years.</p>
 <details>
 <summary>What the chart should look like</summary>
 
@@ -250,10 +283,10 @@ calm sooner, because they react more? Draw all three in one chart, for
 waves get larger and larger. In year 11, there are no pigs at all, and
 the price is €270.</li>
 </ul>
-<p>The market is only calm if farmers react <em>less</em> than the
-people who buy. For every euro, people buy 0.5 thousand pigs more or
-less. Calm farmers change their number by 0.4, quick ones by 0.5, and
-wild ones by 0.6.</p>
+<p>So the market only becomes calm with farmers who react <strong>only a
+little</strong>: less than the people who buy. For every euro, people
+buy 0.5 thousand pigs more or less. Calm farmers change their number by
+0.4, quick ones by 0.5, and wild ones by 0.6.</p>
 </details>
 
 <p>If you draw this with the lines of supply and demand, you walk around
@@ -304,21 +337,21 @@ high</li>
 <p>For every pig that you keep in the first plan, in 20 years:</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>Your plan</th>
 <th>You get</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Always the same</td>
 <td>€3,000</td>
 </tr>
-<tr class="even">
+<tr>
 <td>More after a high price</td>
 <td>€2,600</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>More after a low price</td>
 <td><strong>€3,400</strong></td>
 </tr>
@@ -338,32 +371,59 @@ in a market, the trick stops working.</p>
 
 <h2 id="how-sure-is-this">How sure is this?</h2>
 <ul>
-<li><strong>Real:</strong> the wave. In Germany, it took about four
-years from one top to the next, for a very long time. Newer research
-finds a bit more than three years.</li>
-<li><strong>Wrong in our model:</strong> a wave takes exactly two years
-here, because farmers are one year too late. The real one takes longer.
-So farmers do more than look at the price of today: they remember, they
-wait, and they first need more mother pigs.</li>
-<li><strong>Our choice:</strong> all numbers. We chose them so that you
-see the three kinds of waves.</li>
-<li><strong>Left out:</strong> what food for the pigs costs, trade with
-other countries, and pork in a freezer.</li>
+<li><strong>Exact:</strong> the prices in the tables. There is no luck
+in this model.</li>
+<li><strong>From real sources:</strong> how long a pig needs, and how
+long the real waves were. In Germany, it took about four years from one
+top to the next, for a very long time. For the United States, two
+researchers found about 3.2 years in 1981.</li>
+<li><strong>Our choice:</strong> all other numbers. We chose them so
+that you see the three kinds of waves.</li>
 </ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>What farmers really do.</strong> They look at more than the
+price of today: they remember, they wait, and they first need more
+mother pigs.</li>
+<li><strong>The rest of the world:</strong> what food for the pigs
+costs, trade with other countries, and pork in a freezer.</li>
+</ul>
+<p>You can see that something is missing. In our model, a wave takes
+exactly two years, because farmers are one year too late. A real one
+took three to four. So the model explains <em>why</em> there are waves,
+but not how long they are.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>Two years late.</strong> Let farmers look at the price of
 <em>two</em> years ago. How long is a wave now?</li>
 <li><strong>Some are smart.</strong> One of four farmers does the
-opposite, and the others are wild. Is that enough to stop the
+opposite, and the others are wild. If the price is €20 above €150, the
+smart ones act as if it&#39;s €20 below. Is that enough to stop the
 waves?</li>
 <li><strong>Other waves.</strong> Many people study to be a teacher when
 there are too few teachers. What happens some years later? Which numbers
 would you need for a model?</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well. Ask your
-parent or teacher: <a href="https://github.com/jquanta/jquanta-economics#for-parents-and-teachers">this
-is where they find it</a>.</p>
+<details>
+<summary>The answers</summary>
+
+<ul>
+<li><strong>Two years late:</strong> with quick farmers, the price is
+€170, €150, €130, €150, and then €170 again. So a wave takes
+<strong>four years</strong>. That is as long as the real one in Germany!
+But be careful: it doesn&#39;t prove that real farmers look at the price of
+two years ago.</li>
+<li><strong>Some are smart:</strong> yes. The price is €170, €138, €157,
+€146, €153, €148 … Every wave is smaller than the one before.</li>
+<li><strong>Other waves:</strong> some years later, there can be too
+many teachers. Then few people start to study, and it begins again. You
+need to know how long the study takes, how many more people start when
+there are too few teachers, and how many teachers stop every year.</li>
+</ul>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The model:</strong> <a href="https://encyclopedia.com/social-sciences/applied-and-social-sciences-magazines/cobweb-cycles">Cobweb
@@ -371,8 +431,8 @@ cycles</a>, Encyclopedia.com, and <a href="https://en.wikipedia.org/wiki/Cobweb_
 Wikipedia.</li>
 <li><strong>Four years in Germany:</strong> <a href="https://ideas.repec.org/a/oup/erevae/v41y2014i1p47-61.html">On the
 centenary of the German hog cycle</a>, Parker and Shonkwiler (2014).
-<strong>A bit more than three:</strong> <a href="https://ageconsearch.umn.edu/record/279384">newer
-research</a>.</li>
+<strong>About 3.2 in the United States:</strong> <a href="https://ageconsearch.umn.edu/record/279384">The hog cycle
+revisited</a>, Spreen and Shonkwiler (1981).</li>
 <li><strong>How long a pig needs:</strong> <a href="https://porkcheckoff.org/pork-branding/facts-statistics/life-cycle-of-a-market-pig/">Life
 cycle of a market pig</a>, Pork Checkoff.</li>
 </ul>

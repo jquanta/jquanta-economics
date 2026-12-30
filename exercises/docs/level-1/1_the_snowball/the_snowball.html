@@ -2,14 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>How much is patience worth?</title>
   <style>
-code{white-space: pre-wrap;}
+
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 
 ul.task-list[class]{list-style: none;}
@@ -19,10 +29,10 @@ width: 0.8em;
 margin: 0 0.8em 0.2em -1.6em;
 vertical-align: middle;
 }
-.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -84,7 +94,27 @@ code span.st { color: #4070a0; }
 code span.va { color: #19177c; } 
 code span.vs { color: #4070a0; } 
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
-</style>
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
   <style type="text/css">
 :root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
 :root[data-theme="light"] { color-scheme: light; }
@@ -142,11 +172,12 @@ loop, methods, and a chart</li>
 <li><strong>You get:</strong> a program with empty methods, and tests
 that check them</li>
 </ul>
-<p>Guess first: how much does your friend have after 30 years? Write it
-down.</p>
 <p><em>Interest</em> is what a bank pays you, because it can use your
 money for a while. With 5% interest a year, you get €5 for every
 €100.</p>
+<p><strong>Guess first:</strong> how much does your friend have after 30
+years: about <strong>€19,000</strong>, <strong>€32,000</strong> or
+<strong>€42,000</strong>?</p>
 <h2 id="step-1-the-jar">Step 1: the jar</h2>
 <p>Open
 <code>exercises/src/main/java/jquanta/economics/exercises/level1/TheSnowball.java</code>
@@ -185,36 +216,44 @@ and then the interest, <code>rate.on(total)</code>.</p>
 
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>After</th>
 <th>At the bank, with 5%</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>1 year</td>
 <td>€630.00</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2 years</td>
 <td>€1,291.50</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>10 years</td>
 <td>€7,924.08</td>
 </tr>
-<tr class="even">
+<tr>
 <td>20 years</td>
 <td>€20,831.56</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>30 years</td>
 <td><strong>€41,856.49</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Your friend also put in only €18,000. More than half of the money is
-interest!</p>
+<p>So it&#39;s about <strong>€42,000</strong>. Your friend also put in only
+€18,000. More than half of the money is interest!</p>
+<p>Was your guess lower? Then you probably made one of these
+mistakes:</p>
+<ul>
+<li><strong>€19,000:</strong> that is 5% of €18,000, added only once.
+But your friend gets interest every year.</li>
+<li><strong>€32,000:</strong> that is interest every year, but only on
+the money that your friend put in.</li>
+</ul>
 </details>
 
 <p>After one year, the interest is €30. How much is it in year 30 alone?
@@ -270,39 +309,39 @@ computer?</p>
 
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>Interest</th>
 <th>Doubled after</th>
 <th>70 ÷ percent</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>1%</td>
 <td>70 years</td>
 <td>70</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2%</td>
 <td>36 years</td>
 <td>35</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>3%</td>
 <td>24 years</td>
 <td>23</td>
 </tr>
-<tr class="even">
+<tr>
 <td>5%</td>
 <td>15 years</td>
 <td>14</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>7%</td>
 <td>11 years</td>
 <td>10</td>
 </tr>
-<tr class="even">
+<tr>
 <td>10%</td>
 <td>8 years</td>
 <td>7</td>
@@ -319,49 +358,49 @@ such as prices or the number of people in a country.</p>
 doesn&#39;t touch the money until age 65.</p>
 <p>Ben starts at 25, and saves €600 a year until 65. That is 40 years,
 four times as long as Anna.</p>
-<p>Who has more at 65? Guess first, and then finish <code>anna</code>
+<p>Who has more at 65? What do you think? Then finish <code>anna</code>
 and <code>ben</code>. Try 5% and 7%.</p>
 <details>
 <summary>The answer</summary>
 
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>Interest</th>
 <th>Anna put in €6,000</th>
 <th>Ben put in €24,000</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>0%</td>
 <td>€6,000.00</td>
 <td>€24,000.00</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2%</td>
 <td>€14,796.62</td>
 <td>€36,966.02</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>5%</td>
 <td>€55,785.42</td>
 <td>€76,103.88</td>
 </tr>
-<tr class="even">
+<tr>
 <td>7%</td>
 <td><strong>€132,825.85</strong></td>
 <td>€128,165.83</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>10%</td>
 <td><strong>€476,068.97</strong></td>
 <td>€292,111.24</td>
 </tr>
 </tbody>
 </table>
-<p>With 7% or more, ten early years are worth more than forty later
-years. With less interest, Ben wins.</p>
+<p>With 7% or more, Anna&#39;s ten early years are worth more than Ben&#39;s
+forty later years. With 5% or less, Ben wins.</p>
 </details>
 
 <p>So how important is it to start early? That depends on the interest.
@@ -385,24 +424,24 @@ expensive everything is.</p>
 
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>After 30 years</th>
 <th>On paper</th>
 <th>In money of today</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Bank, 5%</td>
 <td>€41,856.49</td>
 <td>€23,107.75</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Bank, 1%</td>
 <td>€21,079.63</td>
 <td>€11,637.45</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Jar</td>
 <td>€18,000.00</td>
 <td>€9,937.28</td>
@@ -417,18 +456,27 @@ with them.</p>
 <ul>
 <li><strong>Exact:</strong> the calculation. A bank does it in the same
 way.</li>
-<li><strong>Not real:</strong> the same interest for 30 years. In
-October 2026, banks in the countries with the euro paid 0.32% on average
-on money that you can always take out. If you promised not to touch it
-for up to a year, it was 2.47%.</li>
-<li><strong>Is there more than that?</strong> People who own shares,
-small parts of companies, often earned more. In the United States it was
-6.6% a year on average from 1900 to 2025, after inflation. But several
-times, shares there lost more than 70% of their value. An average tells
-you nothing about the years that you happen to get.</li>
-<li><strong>Left out:</strong> taxes, and what the bank asks for an
-account.</li>
+<li><strong>From real sources:</strong> what banks in the countries with
+the euro really paid in October 2026. It was 0.32% on average for money
+that you can always take out. If you promised not to touch it for up to
+a year, it was 2.47%.</li>
+<li><strong>Our choice:</strong> €600 a year, 5% interest, and prices
+that go up by 2% a year.</li>
 </ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>Interest that changes.</strong> It goes up and down, and
+nobody knows what it will be in 30 years.</li>
+<li><strong>Taxes,</strong> and what the bank asks for an account.</li>
+<li><strong>Shares.</strong> These are small parts of companies. In the
+United States, they earned 6.6% a year on average from 1900 to 2025,
+after inflation. But an average tells you nothing about the years that
+you happen to get. After the crash of 1929, the shares of 30 large
+companies lost 89% of their value in less than three years.</li>
+</ul>
+<p>So the €42,000 is not a promise. With 2% interest, it&#39;s only
+€24,827.68. What you can trust is the idea: interest on interest grows
+faster and faster.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>One cent.</strong> You get 1 cent on day 0, and it doubles
@@ -440,6 +488,9 @@ You borrow €1000 at 14%, and pay nothing back. How much do you owe after
 every month. Is that better than once a year?</li>
 <li><strong>A million.</strong> After how many years with 5% does your
 friend have a million?</li>
+<li><strong>As much as each other.</strong> With 5% Ben has more, and
+with 7% Anna. From which interest does Anna have more? Let your program
+try every percentage, in steps of 0.01.</li>
 </ul>
 <details>
 <summary>The answers</summary>
@@ -450,18 +501,21 @@ friend have a million?</li>
 <li>Every month: €1000 becomes €1,051.16 in a year, instead of €1,050.
 So it&#39;s a little better.</li>
 <li>A million: after <strong>90 years</strong>.</li>
+<li>As much as each other: Anna has more from
+<strong>6.79%</strong>.</li>
 </ul>
 </details>
 
-<p>Finished, or really stuck? There is a solution as well. Ask your
-parent or teacher: <a href="https://github.com/jquanta/jquanta-economics#for-parents-and-teachers">this
-is where they find it</a>.</p>
-<h2 id="where-the-numbers-come-from">Where the numbers come from</h2>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>What banks pay:</strong> <a href="https://www.ecb.europa.eu/press/stats/mfi/html/ecb.mir2612~27f1addf40.en.html">Bank
 interest rate statistics, October 2026</a>, European Central Bank.</li>
 <li><strong>Shares:</strong> <a href="https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf">Global
 Investment Returns Yearbook 2026</a>, UBS.</li>
+<li><strong>The crash:</strong> <a href="https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929">Wall
+Street crash of 1929</a> on Wikipedia.</li>
 </ul>
 <p><strong>Next:</strong> <a href="../2_cheaper_in_the_past/cheaper_in_the_past.html">Was everything
 cheaper in the past?</a>, about prices that really went up, in the

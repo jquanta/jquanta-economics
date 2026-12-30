@@ -50,6 +50,23 @@ public class WhatShouldYouBid {
         for (int bidders : new int[] {1, 2, 5, 10, 30}) {
             System.out.println("The jar, " + bidders + " bidders: the winner pays " + averagePriceOfJar(bidders, auctions / 4, random));
         }
+
+        // Extra challenges
+        for (int bidders : new int[] {1, 2, 10}) {
+            System.out.println("At least €50, " + bidders + " bidders: "
+                    + averagePriceFrom(Money.euros(50), bidders, auctions, random));
+        }
+        for (int bidders : new int[] {5, 30}) {
+            System.out.println("Take off, with " + bidders + " bidders: "
+                    + averagePriceOfJar(bidders, auctions / 4, random).minus(Money.euros(80)));
+        }
+        System.out.println("Everybody pays. The clever bid: " + everybodyPays(WORTH));
+        for (double bid : new double[] {0, 5, 10, 14.40, 20, 30, 60}) {
+            System.out.println("Everybody pays, bid " + bid + ": "
+                    + profitIfEverybodyPays(Money.euros(bid), WhatShouldYouBid::everybodyPays, auctions, random)
+                    + ", and if the others are honest "
+                    + profitIfEverybodyPays(Money.euros(bid), worth -> worth, auctions, random));
+        }
     }
 
     /** What the guitar is worth for somebody else. */
@@ -138,5 +155,39 @@ public class WhatShouldYouBid {
             total += Auction.FIRST_PRICE.sell(bids).price().amount();
         }
         return Money.euros(total / auctions);
+    }
+
+    /** Extra: what the seller gets on average with a lowest price. That works like a bid of the seller. */
+    static Money averagePriceFrom(Money lowest, int bidders, int auctions, Random random) {
+        double total = 0;
+        for (int i = 0; i < auctions; i++) {
+            List<Bid> bids = new ArrayList<>();
+            // The seller also makes a bid. If that wins, nothing is sold
+            bids.add(new Bid("Seller", lowest));
+            for (int bidder = 1; bidder <= bidders; bidder++) {
+                bids.add(new Bid("Player " + bidder, randomWorth(random)));
+            }
+            Sale sale = Auction.SECOND_PRICE.sell(bids);
+            total += sale.winner().equals("Seller") ? 0 : sale.price().amount();
+        }
+        return Money.euros(total / auctions);
+    }
+
+    /** Extra: the clever plan for three bidders if everybody must pay, also those who lose. */
+    static Money everybodyPays(Money worth) {
+        return worth.times(2.0 / 3 * Math.pow(worth.dividedBy(MOST), 2));
+    }
+
+    /** Extra: what I win on average against two others, if everybody must pay their own bid. */
+    static Money profitIfEverybodyPays(Money bid, UnaryOperator<Money> plan, int auctions, Random random) {
+        int wins = 0;
+        for (int i = 0; i < auctions; i++) {
+            Money one = plan.apply(randomWorth(random));
+            Money two = plan.apply(randomWorth(random));
+            if (bid.isMoreThan(one) && bid.isMoreThan(two)) {
+                wins++;
+            }
+        }
+        return Money.euros(WORTH.amount() * wins / auctions - bid.amount());
     }
 }

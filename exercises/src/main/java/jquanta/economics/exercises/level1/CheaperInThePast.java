@@ -1,6 +1,7 @@
 package jquanta.economics.exercises.level1;
 
 import java.util.Comparator;
+import java.util.Map;
 import jquanta.common.charts.SimpleChart;
 import jquanta.economics.money.Inflation;
 import jquanta.economics.money.Money;
@@ -10,6 +11,9 @@ public class CheaperInThePast {
 
     /** How much more expensive life in the Netherlands got in every year from 1965 to 2025. */
     static final Inflation INFLATION = Inflation.fromResource("/data/netherlands/cbs/inflation.csv");
+
+    /** Extra: what somebody buys in a week. */
+    static final Map<String, Double> BASKET = Map.of("Bread, a loaf", 2.0, "Milk, 1 liter", 3.0, "Potatoes, 1 kg", 1.0);
 
     public static void main(String[] args) {
         // Step 1
@@ -43,6 +47,8 @@ public class CheaperInThePast {
         System.out.println("€1 of 1970 in 2025: " + inMoneyOf(Money.euros(1), 1970, 2025));
         System.out.println("€1 of 1965 in 2025: " + inMoneyOf(Money.euros(1), 1965, 2025));
         System.out.println("Your €10 a month of 2018, in 2025: " + inMoneyOf(Money.euros(10), 2018, 2025));
+        System.out.println("€1,000 a month in 1990, in 2025: " + inMoneyOf(Money.euros(1000), 1990, 2025));
+        System.out.printf("Two loaves, 3 liters of milk and 1 kg of potatoes: %+.0f%%%n", 100 * realChange(basket(BASKET)));
     }
 
     /** Step 2: how many times as expensive was life in the second year? */
@@ -108,5 +114,17 @@ public class CheaperInThePast {
             }
         }
         return worst;
+    }
+
+    /** Extra: everything in a basket together, as if it were one product. */
+    static Product basket(Map<String, Double> amounts) {
+        Money in1970 = Money.ZERO;
+        Money in2018 = Money.ZERO;
+        for (Product product : Product.ALL) {
+            double amount = amounts.getOrDefault(product.name(), 0.0);
+            in1970 = in1970.plus(product.in1970().times(amount));
+            in2018 = in2018.plus(product.in2018().times(amount));
+        }
+        return new Product("A basket", in1970, in2018);
     }
 }

@@ -65,4 +65,34 @@ public class WhatShouldYouBidAnswersTest {
             assertEquals(prices[i], averagePriceOfJar(bidders[i], AUCTIONS, random).amount(), 0.3);
         }
     }
+
+    @Test
+    public void testLowestPrice() {
+        int[] bidders = {1, 2, 10};
+        double[] prices = {25, 41.67, 81.82};
+        for (int i = 0; i < bidders.length; i++) {
+            assertEquals(prices[i], averagePriceFrom(Money.euros(50), bidders[i], AUCTIONS, random).amount(), 0.3);
+        }
+    }
+
+    @Test
+    public void testEverybodyPays() {
+        assertEquals("€14.40", everybodyPays(WORTH).toString());
+        assertEquals(7.20, everyonePays(14.40), 0.15);
+        for (double other : new double[] {0, 5, 25, 40, 60}) {
+            assertTrue(everyonePays(other) < everyonePays(14.40));
+        }
+        for (double bid : new double[] {5, 20, 60}) {
+            assertTrue(profitIfEverybodyPays(Money.euros(bid), worth -> worth, AUCTIONS, random).isLessThan(Money.ZERO));
+        }
+        double seller = 0;
+        for (int i = 0; i < AUCTIONS; i++) {
+            seller += 3 * everybodyPays(Money.euros(100 * random.nextDouble())).amount() / AUCTIONS;
+        }
+        assertEquals(50, seller, 0.3);
+    }
+
+    private double everyonePays(double bid) {
+        return profitIfEverybodyPays(Money.euros(bid), WhatShouldYouBid::everybodyPays, AUCTIONS, random).amount();
+    }
 }

@@ -20,6 +20,8 @@ This game is the *prisoner's dilemma*. In every round, both choose at the same t
 
 Whatever the other does, you get more if you defect. But if both do that, both get 1 point instead of 3.
 
+**Guess first:** everybody plays against everybody. Who gets the most points in the end: somebody who is **always nice**, somebody who is **always selfish**, or somebody who is **nice until you are not**?
+
 ## Step 1: six plans
 
 In 1980, the political scientist Robert Axelrod asked researchers to send in a program that plays this game. All programs played against each other, 200 rounds each time. Which one would get the most points? You are going to do that again.
@@ -45,7 +47,7 @@ Work in `exercises/src/main/java/jquanta/economics/exercises/level3/IsItSmartToB
 | Grudger | Cooperates, until you defect once. After that, it never cooperates again |
 | Forgiver | Like tit for tat, but if you defect, it forgives you once in three times |
 
-Guess first: which one wins?
+Which of the six do you think is the best?
 
 ## Step 2: one match
 
@@ -85,7 +87,7 @@ Let everybody play against everybody, also against a copy of themselves. Play ev
 | Always defect | 2.24 |
 | Random | 2.06 |
 
-The three best plans are never the first to defect. Always defect wins or draws every match, and still ends almost last.
+The winner is **nice until you are not**. The three best plans are never the first to defect, but they do something back. Always defect wins or draws every match, and still ends almost last.
 
 If two nice plans meet, both get 3 points in every round. Always defect never gets that.
 
@@ -136,7 +138,7 @@ And who wins the whole tournament now?
 | Forgiver | 2.11 |
 | Always cooperate | 1.93 |
 
-Always defect! One mistake, and the grudger is angry for ever. So the nice plans get far fewer points from each other.
+Always defect! These numbers change a little every time, but the winner doesn't. One mistake, and the grudger is angry for ever. So the nice plans get far fewer points from each other.
 
 </details>
 
@@ -185,7 +187,7 @@ And with 5% mistakes, where always defect won the tournament? Play it for 200 ge
 <details>
 <summary>The answer</summary>
 
-After 200 generations, about **85%** are forgivers, and nobody always defects.
+After 200 generations, about **85%** are forgivers, and nobody always defects. Because of the mistakes, you can find anything from 80% to 90%.
 
 In a world with mistakes, you need somebody who does something back, *and* who can forgive.
 
@@ -229,18 +231,37 @@ After the tournaments, Axelrod looked at what the good plans had in common:
 
 ## How sure is this?
 
-- **It depends on who plays.** Axelrod had 14 programs in the first tournament, and one that played by chance. Tit for tat won, and also won the second time, against 62 others. In your tournament, the grudger won. With other opponents, other plans win. There is no plan that is always the best.
-- **Our choice:** six plans, 200 rounds, and 5% mistakes.
-- **Left out:** real people talk, know each other's friends, and can walk away. And they don't only think about points.
+- **Exact:** one match without chance, such as the 199 and 204 points of step 2. The town of step 6 is exact as well.
+- **By chance:** the tournaments, because of the coin, the forgiver and the mistakes. The last decimal can be different for you.
+- **From real sources:** the tournaments of Robert Axelrod. There were 14 programs in the first one, and one that played by chance. Tit for tat won, and also won the second time, against 62 others.
+- **Our choice:** the six plans, 200 rounds, and 5% mistakes.
+
+**Left out:**
+
+- **Talking.** Real people can make a promise, or ask why you did something.
+- **Walking away.** In real life, you can often choose with whom you play.
+- **Everything that isn't a point.** People also help each other because they like to.
+
+Be careful with the answer "tit for tat is the best". In your tournament, the grudger won. With other opponents, other plans win. There is no plan that is always the best.
 
 ## Extra challenges
 
 - **Beat them all.** Make a seventh plan. Can you win the tournament without being the first to defect?
 - **The last round.** If you know that round 200 is the last one, you can defect without a punishment. What happens if all plans do that? And then in round 199?
-- **A big entrance.** Start with 95% always defect, and only 5% tit for tat. Who wins? How few nice people are enough?
-- **Another start.** In the town, let everybody choose by chance at the start.
+- **A small group.** Start step 5 with 95% always defect, and only 5% tit for tat, without mistakes. Who wins? How few nice people are enough?
+- **Another start.** In the town, let everybody choose by chance at the start. How many people cooperate after 200 steps?
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-economics#for-parents-and-teachers).
+<details>
+<summary>The answers</summary>
+
+- **Beat them all:** if you are never the first to defect, you can end as high as the grudger, but **not higher**. With every nice plan, the grudger already gets 3 points in every round, and nice plans can't get more from each other. Only always defect and random are the first to defect. Against those two, it's best to defect for ever after that, and that is just what the grudger does.
+- **The last round:** a grudger that defects only in round 200 gets about 0.01 point more than the real grudger, and wins. But if everybody does it, all get less: 598 points in a match instead of 600. And now everybody knows that round 200 is lost, so round 199 is the last one that counts. Then you can defect there too, and so on, back to round 1. That is why it helps if you *don't* know when it ends.
+- **A small group:** **tit for tat** wins, and in the end everybody uses it. Even 3 of every 1000 people are enough. With 2 of every 1000, they lose. They get few points from the others, but many from each other.
+- **Another start:** about **a third**, almost the same as before. But the beautiful carpet is gone.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 

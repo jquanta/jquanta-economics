@@ -45,6 +45,10 @@ public class ThePigCycle {
         System.out.println("Always 1 (thousand) pigs: " + income(years, year -> 1));
         System.out.println("More after a high price: " + income(years, year -> year.price().isMoreThan(Money.euros(150)) ? 2 : 0));
         System.out.println("More after a low price: " + income(years, year -> year.price().isLessThan(Money.euros(150)) ? 2 : 0));
+
+        // Extra challenges
+        print("Quick, and two years late", simulateTwoYearsLate(QUICK, 50, 12));
+        print("Wild, but one of four does the opposite", simulateWithSmart(WILD, 0.25, 50, 12));
     }
 
     private static void print(String name, List<Year> years) {
@@ -93,5 +97,35 @@ public class ThePigCycle {
             total = total.plus(years.get(i).price().times(pigs));
         }
         return total;
+    }
+
+    /** Extra: farmers look at the price of two years ago. Before the first year, everything was in balance. */
+    static List<Year> simulateTwoYearsLate(Supply farmers, double pigs, int years) {
+        List<Year> result = new ArrayList<>();
+        Money before = new Market(PEOPLE, farmers).balance();
+        for (int number = 1; number <= years; number++) {
+            Money price = PEOPLE.priceFor(pigs);
+            result.add(new Year(number, pigs, price));
+            pigs = farmers.at(before);
+            before = price;
+        }
+        return result;
+    }
+
+    /**
+     * Extra: some farmers do the opposite of the others. If the price is €20 above the balance, they act as if it's €20 below.
+     *
+     * @param smart the part that does the opposite, such as 0.25
+     */
+    static List<Year> simulateWithSmart(Supply farmers, double smart, double pigs, int years) {
+        List<Year> result = new ArrayList<>();
+        Money balance = new Market(PEOPLE, farmers).balance();
+        for (int number = 1; number <= years; number++) {
+            Money price = PEOPLE.priceFor(pigs);
+            result.add(new Year(number, pigs, price));
+            Money opposite = balance.times(2).minus(price);
+            pigs = (1 - smart) * farmers.at(price) + smart * farmers.at(opposite);
+        }
+        return result;
     }
 }

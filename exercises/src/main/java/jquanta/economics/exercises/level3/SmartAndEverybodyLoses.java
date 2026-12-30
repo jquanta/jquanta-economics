@@ -15,12 +15,18 @@ public class SmartAndEverybodyLoses {
 
     /** Two ice cream stands next to each other: what does each of them earn in a day, in euros? */
     static final PayoffMatrix STANDS = PayoffMatrix.symmetric(List.of("High price", "Low price"), new double[][] {{300, 100}, {400, 200}});
+    /** Extra: the same stands with a third price. You earn the most if you are one step cheaper than the other. */
+    static final PayoffMatrix THREE_PRICES = PayoffMatrix.symmetric(List.of("€3.00", "€2.75", "€2.50"),
+            new double[][] {{300, 150, 100}, {420, 250, 150}, {400, 300, 200}});
     static final PayoffMatrix ROAD = PayoffMatrix.symmetric(List.of("Left", "Right"), new double[][] {{1, 0}, {0, 1}});
     static final PayoffMatrix HANDS = PayoffMatrix.symmetric(List.of("Rock", "Paper", "Scissors"),
             new double[][] {{0, -1, 1}, {1, 0, -1}, {-1, 1, 0}});
 
     /** One net catches 120 kg of fish in a season, minus 1 kg for every net in the lake. */
     static final int LAKE = 120;
+
+    /** Extra: there is room for so many kilograms of fish in a lake that lives. */
+    static final double ROOM = 8000;
 
     /** A pair of choices. */
     record Place(int row, int column) {
@@ -63,6 +69,14 @@ public class SmartAndEverybodyLoses {
             int all = Arrays.stream(nets).sum();
             System.out.println("Fee " + fee + " kg for each net: " + Arrays.toString(nets) + ", " + all * perNet(all) + " kg from the lake, "
                     + (fish(nets, 0) - fee * nets[0]) + " kg left for each, and " + fee * all / 5 + " kg back");
+        }
+
+        // Extra challenges
+        System.out.println("Three prices: " + stable(THREE_PRICES));
+        for (int nets : new int[] {40, 60, 100}) {
+            List<Double> years = livingLake(nets, 100);
+            System.out.printf("%d nets in a lake that lives: %.0f kg in year 1, %.0f in year 10, %.0f in year 50%n",
+                    nets, years.get(0), years.get(9), years.get(49));
         }
     }
 
@@ -176,5 +190,21 @@ public class SmartAndEverybodyLoses {
             chart.addPoint("Everybody for themselves", fishers, all * (LAKE - all));
         }
         return chart;
+    }
+
+    /**
+     * Extra: the catch in every year, in kg. Each net catches 0.5% of the fish. After that, the fish that are left have young: they
+     * become half as much again if the lake is almost empty, and nothing is added if it is full.
+     */
+    static List<Double> livingLake(int nets, int years) {
+        List<Double> catches = new ArrayList<>();
+        double fish = ROOM;
+        for (int year = 1; year <= years; year++) {
+            double caught = Math.min(1, 0.005 * nets) * fish;
+            double left = fish - caught;
+            catches.add(caught);
+            fish = left + 0.5 * left * (1 - left / ROOM);
+        }
+        return catches;
     }
 }

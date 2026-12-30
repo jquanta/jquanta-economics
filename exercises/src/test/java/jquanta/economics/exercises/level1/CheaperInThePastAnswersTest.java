@@ -48,4 +48,14 @@ public class CheaperInThePastAnswersTest {
         assertEquals("€7.62", inMoneyOf(Money.euros(1), 1965, 2025).toString());
         assertEquals("€13.01", inMoneyOf(Money.euros(10), 2018, 2025).toString());
     }
+
+    @Test
+    public void testBasket() {
+        Product basket = basket(BASKET);
+        assertEquals("€1.80", basket.in1970().toString());
+        assertEquals("€6.35", basket.in2018().toString());
+        assertEquals("€8.31", inMoneyOf(basket.in1970(), 1970, 2018).toString());
+        assertEquals(-24, 100 * realChange(basket), 0.5);
+        assertEquals("€2,315.31", inMoneyOf(Money.euros(1000), 1990, 2025).toString());
+    }
 }

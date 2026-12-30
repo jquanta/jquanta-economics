@@ -2,14 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Was everything cheaper in the past?</title>
   <style>
-code{white-space: pre-wrap;}
+
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 
 ul.task-list[class]{list-style: none;}
@@ -19,10 +29,10 @@ width: 0.8em;
 margin: 0 0.8em 0.2em -1.6em;
 vertical-align: middle;
 }
-.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -84,7 +94,27 @@ code span.st { color: #4070a0; }
 code span.va { color: #19177c; } 
 code span.vs { color: #4070a0; } 
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
-</style>
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
   <style type="text/css">
 :root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
 :root[data-theme="light"] { color-scheme: light; }
@@ -149,12 +179,16 @@ times as much, nothing has changed for you.</p>
 Statistics Netherlands (CBS) follows the prices of everything that
 people buy: food, rent, clothes, haircuts. You get their numbers from
 1965 to 2025.</p>
+<p><strong>Guess first:</strong> compared with everything else that
+people buy, was bread in 2018 really <strong>more expensive</strong>
+than in 1970, <strong>about the same</strong>, or
+<strong>cheaper</strong>?</p>
 <h2 id="step-1-guilders">Step 1: guilders</h2>
 <p>Open
 <code>exercises/src/main/java/jquanta/economics/exercises/level1/CheaperInThePast.java</code>
 and run it.</p>
 <p>Nobody paid with euros in 1970. People in the Netherlands had
-guilders, with the sign ƒ. The bread cost ƒ0.79. Print
+guilders, with the sign ƒ. The bread cost about ƒ0.79. Print
 <code>Money.guilders(0.79)</code>, and then add
 <code>.inEuros()</code>.</p>
 <p>What happens if you add one euro and one guilder?</p>
@@ -207,14 +241,15 @@ the next steps.</p>
 <summary>The answer</summary>
 
 <p>€0.36 × 4.62 = <strong>€1.66</strong>. In 2018, bread cost only
-€1.16. So bread really got <em>cheaper</em>, although the number on the
-price tag was three times as high.</p>
+€1.16. So bread really got <strong>cheaper</strong>, although the number
+on the price tag was three times as high.</p>
 </details>
 
 <h2 id="step-4-the-supermarket">Step 4: the supermarket</h2>
-<p><code>Product.ALL</code> has 11 products. Which one got the most
-expensive, and which one the cheapest? Guess first. Then finish
-<code>realChange</code>, and print it for all products.</p>
+<p><code>Product.ALL</code> has 11 products. For which one did the real
+price go up the most, and for which one did it go down the most? Write
+down what you think. Then finish <code>realChange</code>, and print it
+for all products.</p>
 <details>
 <summary>Hint</summary>
 
@@ -228,7 +263,7 @@ expensive everything got.</p>
 
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>Product</th>
 <th>1970</th>
 <th>In money of 2018</th>
@@ -237,77 +272,77 @@ expensive everything got.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Sugar, 1 kg</td>
 <td>€0.52</td>
 <td>€2.40</td>
 <td>€0.68</td>
 <td>−72%</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Pork, 1 kg</td>
 <td>€4.52</td>
 <td>€20.87</td>
 <td>€7.26</td>
 <td>−65%</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Coffee, 1 kg</td>
 <td>€3.96</td>
 <td>€18.29</td>
 <td>€8.73</td>
 <td>−52%</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Rice, 1 kg</td>
 <td>€0.83</td>
 <td>€3.83</td>
 <td>€2.02</td>
 <td>−47%</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Butter, 250 g</td>
 <td>€0.83</td>
 <td>€3.83</td>
 <td>€2.04</td>
 <td>−47%</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Beer, 1 liter</td>
 <td>€0.54</td>
 <td>€2.49</td>
 <td>€1.48</td>
 <td>−41%</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Eggs, 10</td>
 <td>€0.80</td>
 <td>€3.69</td>
 <td>€2.47</td>
 <td>−33%</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Milk, 1 liter</td>
 <td>€0.29</td>
 <td>€1.34</td>
 <td>€0.90</td>
 <td>−33%</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Bread, a loaf</td>
 <td>€0.36</td>
 <td>€1.66</td>
 <td>€1.16</td>
 <td>−30%</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Cheese, 1 kg</td>
 <td>€2.68</td>
 <td>€12.38</td>
 <td>€10.98</td>
 <td>−11%</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Potatoes, 1 kg</td>
 <td>€0.21</td>
 <td>€0.97</td>
@@ -371,24 +406,35 @@ from 2000.</p>
 
 <h2 id="how-sure-is-this">How sure is this?</h2>
 <ul>
-<li><strong>Measured:</strong> all prices and percentages. CBS changed
-the prices of 1970 from guilders to euros.</li>
-<li><strong>Not the same thing:</strong> the bread was white until 2010,
-and wheat after that. The milk was whole before 2000, and low-fat after
-that. How do you compare a phone of 1970 with one of today? That is a
-difficult question for everybody who measures inflation.</li>
-<li><strong>An average:</strong> you don&#39;t buy what the average person
-buys. If you spend most of your money on rent, your own inflation is
-different.</li>
-<li><strong>Left out:</strong> what people earned. Only if you know
-that, you can tell who could really buy more.</li>
+<li><strong>Exact:</strong> the calculation, and that one euro is
+2.20371 guilders.</li>
+<li><strong>From real sources:</strong> all prices and percentages. CBS
+gives the prices of 1970 in euros, in whole cents. We changed the €0.36
+back to guilders, so the bread could also have cost ƒ0.80.</li>
 </ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>What people earned.</strong> Only if you know that, you can
+tell who could really buy more.</li>
+<li><strong>What changed in the products.</strong> The bread was white
+until 2010, and wheat after that. The milk was whole before 2000, and
+low-fat after that. And how do you compare a phone of 1970 with one of
+today? That is a difficult question for everybody who measures
+inflation.</li>
+<li><strong>You.</strong> Inflation is an average, and nobody buys
+exactly what the average person buys. If you spend most of your money on
+rent, your own inflation is different.</li>
+</ul>
+<p>A difference of a few percent says little here. But bread is 30%
+cheaper and sugar 72%, and that is far too much to be a mistake in the
+cents.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>The worst year.</strong> In which year did prices go up the
 most?</li>
 <li><strong>Your parents.</strong> Ask them what they earned in their
-first job, and in which year. What is that in money of 2025?</li>
+first job, and in which year. What is that in money of 2025? Nobody
+wants to tell? Then take €1,000 a month in 1990.</li>
 <li><strong>Pocket money.</strong> You got €10 a month in 2018. How much
 must that be in 2025, so that you can buy the same?</li>
 <li><strong>Your own basket.</strong> Choose three products, and how
@@ -401,21 +447,25 @@ change?</li>
 <ul>
 <li>The worst year was <strong>1975</strong>, with 10.2%. 2022 comes
 close, with 10.0%.</li>
-<li>€1 of 1970 is €6.01 in 2025.</li>
+<li>€1,000 a month in 1990 is <strong>€2,315.31</strong> in money of
+2025.</li>
 <li>Your pocket money must be <strong>€13.01</strong>.</li>
+<li>An example of a basket: two loaves of bread, 3 liters of milk and 1
+kg of potatoes. In 1970 that was €1.80, or €8.31 in money of 2018. In
+2018 it was €6.35. So this basket got <strong>24%</strong> cheaper, even
+with the potatoes in it.</li>
 </ul>
 </details>
 
-<p>Finished, or really stuck? There is a solution as well. Ask your
-parent or teacher: <a href="https://github.com/jquanta/jquanta-economics#for-parents-and-teachers">this
-is where they find it</a>.</p>
-<h2 id="where-the-numbers-come-from">Where the numbers come from</h2>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>Inflation:</strong> <a href="https://www.cbs.nl/en-gb/news/2026/03/inflation-rate-3-3-percent-in-2025">Inflation
 rate 3.3 percent in 2025</a>, CBS.</li>
 <li><strong>The products:</strong> <a href="https://www.cbs.nl/en-gb/figures/detail/80345eng">Average prices
 of food</a>, CBS. Eggs and coffee were sold in other packs, so we
-calculated them for 10 eggs and for 1 kg.</li>
+calculated them for 10 eggs and for 1 kg. This table stops in 2018.</li>
 </ul>
 <p><strong>Next:</strong> <a href="../../level-2/1_who_decides_the_price/who_decides_the_price.html">Who
 decides the price?</a>, about a market where everybody wants something

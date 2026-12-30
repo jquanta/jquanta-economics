@@ -77,13 +77,59 @@ public class IsItSmartToBeNiceTest {
 
         Map<String, List<Double>> wrong = evolve(all, 200, MISTAKES, random);
         assertTrue(wrong.get("Always defect").getLast() < 0.01);
-        assertTrue(wrong.get("Forgiver").getLast() > 0.7);
+        assertTrue(wrong.get("Forgiver").getLast() > 0.75);
     }
 
     @Test
     public void testStep6() {
         assertEquals(1, cooperating(1.3, 100), 0.01);
+        assertEquals(1, cooperating(1.7, 100), 0.01);
         assertEquals(0.3, cooperating(1.85, 200), 0.1);
         assertNotNull(grid(1.85));
+    }
+
+    @Test
+    public void testBeatThemAll() {
+        // Against itself, the grudger gets 3 points in every round. Nobody nice can get more
+        for (String name : List.of("Tit for tat", "Forgiver", "Always cooperate")) {
+            assertEquals(600, Match.play(all.get("Grudger"), all.get(name), ROUNDS).firstPoints());
+        }
+        assertEquals(199, Match.play(all.get("Grudger"), all.get("Always defect"), ROUNDS).firstPoints());
+    }
+
+    @Test
+    public void testLastRound() {
+        Strategy sneaky = lastRound(all.get("Grudger"));
+        assertEquals(602, Match.play(sneaky, all.get("Grudger"), ROUNDS).firstPoints());
+        assertEquals(597, Match.play(sneaky, all.get("Grudger"), ROUNDS).secondPoints());
+        assertEquals(598, Match.play(sneaky, sneaky, ROUNDS).firstPoints());
+    }
+
+    @Test
+    public void testBigEntrance() {
+        Map<String, Strategy> two = only(all, "Always defect", "Tit for tat");
+        assertEquals(1, share(two, 0.05, 100), 0.001);
+        assertEquals(1, share(two, 0.003, 5000), 0.001);
+        assertEquals(0, share(two, 0.002, 5000), 0.001);
+    }
+
+    private double share(Map<String, Strategy> two, double nice, int generations) {
+        return evolve(two, new double[] {1 - nice, nice}, generations, NEVER, random).get("Tit for tat").getLast();
+    }
+
+    @Test
+    public void testAnotherStart() {
+        for (int town = 0; town < 5; town++) {
+            assertEquals(0.32, cooperating(byChance(random), 1.85, 200), 0.06);
+        }
+    }
+
+    @Test
+    public void testStep4Table() {
+        Map<String, Double> points = tournament(all, MISTAKES, 200, random);
+        Map<String, Double> page = Map.of("Always defect", 2.29, "Grudger", 2.23, "Tit for tat", 2.13, "Forgiver", 2.11,
+                "Random", 2.11, "Always cooperate", 1.93);
+
+        page.forEach((name, expected) -> assertEquals(expected, points.get(name), 0.03, name));
     }
 }

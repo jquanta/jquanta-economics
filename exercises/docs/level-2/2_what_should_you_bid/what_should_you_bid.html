@@ -2,14 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>What should you bid?</title>
   <style>
-code{white-space: pre-wrap;}
+
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 
 ul.task-list[class]{list-style: none;}
@@ -19,10 +29,10 @@ width: 0.8em;
 margin: 0 0.8em 0.2em -1.6em;
 vertical-align: middle;
 }
-.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -84,7 +94,27 @@ code span.st { color: #4070a0; }
 code span.va { color: #19177c; } 
 code span.vs { color: #4070a0; } 
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
-</style>
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
   <style type="text/css">
 :root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
 :root[data-theme="light"] { color-scheme: light; }
@@ -149,10 +179,13 @@ So you won nothing. If you pay €45, you won €15.</p>
 <ul>
 <li><code>Auction.FIRST_PRICE</code>: the winner pays their own
 bid.</li>
-<li><code>Auction.SECOND_PRICE</code>: the winner pays the bid of the
-runner-up. That sounds strange, but it exists.</li>
+<li><code>Auction.SECOND_PRICE</code>: the winner pays the
+second-highest bid. That is the bid of the runner-up, the person who
+almost won. It sounds strange, but it exists.</li>
 </ul>
-<p>What would you bid in each of them?</p>
+<p><strong>Guess first:</strong> in the second kind of auction, what is
+your best bid: <strong>less than €60</strong>, <strong>exactly
+€60</strong> or <strong>more than €60</strong>?</p>
 <h2 id="step-1-pay-what-the-runner-up-bid">Step 1: pay what the
 runner-up bid</h2>
 <p>Two others want the guitar too. For each of them, it&#39;s worth
@@ -176,47 +209,48 @@ others, <code>new Bid(&quot;Player 1&quot;, randomWorth(random))</code>. Then
 
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>Your bid</th>
 <th>You win on average</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>€20</td>
 <td>€1.87</td>
 </tr>
-<tr class="even">
+<tr>
 <td>€30</td>
 <td>€3.60</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>€40</td>
 <td>€5.33</td>
 </tr>
-<tr class="even">
+<tr>
 <td>€50</td>
 <td>€6.67</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>€60</td>
 <td><strong>€7.20</strong></td>
 </tr>
-<tr class="even">
+<tr>
 <td>€70</td>
 <td>€6.53</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>€80</td>
 <td>€4.27</td>
 </tr>
-<tr class="even">
+<tr>
 <td>€90</td>
 <td>€0.00</td>
 </tr>
 </tbody>
 </table>
-<p>So just write down what it&#39;s worth for you: €60.</p>
+<p>So write down what it&#39;s worth for you: <strong>exactly
+€60</strong>.</p>
 </details>
 
 <p>Can you explain why, without a computer? What changes if you bid €50,
@@ -250,33 +284,33 @@ both kinds of auctions in one chart.</p>
 
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>Your bid</th>
 <th>You win on average</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>€20</td>
 <td>€1.60</td>
 </tr>
-<tr class="even">
+<tr>
 <td>€30</td>
 <td>€2.70</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>€40</td>
 <td><strong>€3.20</strong></td>
 </tr>
-<tr class="even">
+<tr>
 <td>€50</td>
 <td>€2.50</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>€60</td>
 <td>€0.00</td>
 </tr>
-<tr class="even">
+<tr>
 <td>€70</td>
 <td>−€4.90</td>
 </tr>
@@ -304,25 +338,25 @@ win.</p>
 
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>Others</th>
 <th>Your best bid</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>1</td>
 <td>€30</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2</td>
 <td>€40</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>4</td>
 <td>€48</td>
 </tr>
-<tr class="even">
+<tr>
 <td>9</td>
 <td>€54</td>
 </tr>
@@ -358,29 +392,29 @@ thing: they are honest in one auction, and bid less in the other.</p>
 
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>Bidders</th>
 <th>Second price</th>
 <th>First price</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>2</td>
 <td>€33.33</td>
 <td>€33.33</td>
 </tr>
-<tr class="even">
+<tr>
 <td>3</td>
 <td>€50.00</td>
 <td>€50.00</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>5</td>
 <td>€66.67</td>
 <td>€66.67</td>
 </tr>
-<tr class="even">
+<tr>
 <td>10</td>
 <td>€81.82</td>
 <td>€81.82</td>
@@ -418,29 +452,29 @@ does the winner pay on average, with 1, 2, 5, 10 and 30 bidders?</p>
 
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>Bidders</th>
 <th>The winner pays</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>1</td>
 <td>€80.00</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2</td>
 <td>€91.28</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>5</td>
 <td>€103.26</td>
 </tr>
-<tr class="even">
+<tr>
 <td>10</td>
 <td>€110.78</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>30</td>
 <td>€120.86</td>
 </tr>
@@ -450,10 +484,10 @@ does the winner pay on average, with 1, 2, 5, 10 and 30 bidders?</p>
 winner is always somebody who guessed too high.</p>
 </details>
 
-<p>This is called the <em>winner&#39;s curse</em>. In 1983, two researchers
-did it with real students, and jars with $8 in them. The students
-guessed $5.13 on average, so far too low. But the average winner paid
-$10.01!</p>
+<p>This is called the <em>winner&#39;s curse</em>. Two researchers did it
+with real students, and jars with $8 in them. They wrote about it in
+1983. The students guessed $5.13 on average, so far too low. But the
+average winner paid $10.01!</p>
 <p>What should you do if you win such a jar with your bid, and 29 others
 bid less than you?</p>
 <details>
@@ -467,15 +501,28 @@ what it was worth for you.</p>
 
 <h2 id="how-sure-is-this">How sure is this?</h2>
 <ul>
-<li><strong>Proved:</strong> being honest is best in a second-price
-auction, whatever the others do.</li>
-<li><strong>Only with our rules:</strong> both auctions bring in the
-same if nobody knows more than the others, everybody decides alone, and
-nobody is afraid of a risk. People who don&#39;t like risks bid more in a
-first-price auction.</li>
-<li><strong>Not in the program:</strong> in real life, bidders sometimes
-make secret plans together.</li>
+<li><strong>Exact:</strong> it&#39;s best to be honest in a second-price
+auction, whatever the others do. The best bids of step 3 are exact as
+well.</li>
+<li><strong>By chance:</strong> what you win on average. With 1,000,000
+auctions, it&#39;s usually only a few cents wrong.</li>
+<li><strong>From real sources:</strong> the students and their jars, the
+stamps, and the clock for the flowers.</li>
+<li><strong>Our choice:</strong> what the guitar is worth, that every
+amount from €0 to €100 is just as likely, and the jar with €80 and
+guesses that are about €20 wrong.</li>
 </ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>Fear.</strong> People who don&#39;t like risks bid more in a
+first-price auction. Then the seller gets more there.</li>
+<li><strong>People who know more than others,</strong> for example
+because they looked inside the guitar.</li>
+<li><strong>Secret plans.</strong> In real life, bidders sometimes agree
+with each other who will win.</li>
+</ul>
+<p>So both auctions only bring in the same with our rules. With real
+people, a seller has to think about all three.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>A lowest price.</strong> The guitar stays yours if nobody
@@ -484,15 +531,39 @@ bids at least €50. Does it help you, with one or two bidders?</li>
 their guess, so that the winner of the jar pays €80 on average? Try 5
 and 30 bidders.</li>
 <li><strong>Everybody pays.</strong> The highest bid wins, but
-<em>everybody</em> must pay their bid. What would you bid?</li>
+<em>everybody</em> must pay their bid. What would you bid against two
+others, if they are honest? And if they bid 2/3 × worth³ ÷ 100²?</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well. Ask your
-parent or teacher: <a href="https://github.com/jquanta/jquanta-economics#for-parents-and-teachers">this
-is where they find it</a>.</p>
+<details>
+<summary>The answers</summary>
+
+<ul>
+<li><strong>A lowest price:</strong> we took the auction where the
+winner pays the second bid, or €50 if that is more. With one bidder, you
+get <strong>€25</strong> on average instead of nothing. With two, it&#39;s
+<strong>€41.67</strong> instead of €33.33. But sometimes you keep the
+guitar: with one bidder, half of the time. With ten bidders, it makes
+hardly any difference.</li>
+<li><strong>Repair the curse:</strong> about <strong>€23</strong> with 5
+bidders, and about <strong>€41</strong> with 30 bidders. That is just
+how much the winner paid too much.</li>
+<li><strong>Everybody pays:</strong> if the others are honest, bid
+<strong>nothing</strong>: every other bid loses money on average. If
+they use the formula, use it too. With a guitar of €60, you bid
+<strong>€14.40</strong>, and win €7.20 on average. Did you see that
+number before? The seller also gets €50 on average again, just like in
+step 4 with 3 bidders.</li>
+</ul>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>Vickrey:</strong> <a href="https://en.wikipedia.org/wiki/Vickrey_auction">Vickrey auction</a>
-on Wikipedia. Stamp collectors have used it since 1893.</li>
+on Wikipedia, and <a href="https://www.nobelprize.org/prizes/economic-sciences/1996/vickrey/facts/">the
+Nobel Prize of 1996</a>. Stamp collectors have used this auction since
+1893.</li>
 <li><strong>The clock:</strong> <a href="https://thursd.com/articles/floriculture-explained-how-the-clocks-of-royal-floraholland-work">How
 the clocks of Royal FloraHolland work</a>, Thursd.</li>
 <li><strong>The jars:</strong> <a href="https://futilitycloset.com/2015/02/28/the-winners-curse">The

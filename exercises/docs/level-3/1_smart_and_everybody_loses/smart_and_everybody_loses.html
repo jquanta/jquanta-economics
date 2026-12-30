@@ -2,14 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>How can everybody be smart, and everybody lose?</title>
   <style>
-code{white-space: pre-wrap;}
+
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 
 ul.task-list[class]{list-style: none;}
@@ -19,10 +29,10 @@ width: 0.8em;
 margin: 0 0.8em 0.2em -1.6em;
 vertical-align: middle;
 }
-.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -84,7 +94,27 @@ code span.st { color: #4070a0; }
 code span.va { color: #19177c; } 
 code span.vs { color: #4070a0; } 
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
-</style>
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
   <style type="text/css">
 :root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
 :root[data-theme="light"] { color-scheme: light; }
@@ -150,19 +180,19 @@ place, the first number is for you, and the second one for the
 other:</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th></th>
 <th>The other asks €3</th>
 <th>The other asks €2.50</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><strong>You ask €3</strong></td>
 <td>€300, €300</td>
 <td>€100, €400</td>
 </tr>
-<tr class="even">
+<tr>
 <td><strong>You ask €2.50</strong></td>
 <td>€400, €100</td>
 <td>€200, €200</td>
@@ -170,6 +200,11 @@ other:</p>
 </tbody>
 </table>
 <p>What do you ask, if you don&#39;t know what the other one will do?</p>
+<p><strong>Guess first:</strong> later on this page, five people fish in
+the same lake. Everybody takes the number of nets that is best for
+themselves. How much fish do they catch together, compared with the most
+that is possible: <strong>almost all of it</strong>, <strong>a bit more
+than half</strong>, or <strong>almost nothing</strong>?</p>
 <h2 id="step-1-your-best-answer">Step 1: your best answer</h2>
 <p>Work in
 <code>exercises/src/main/java/jquanta/economics/exercises/level3/SmartAndEverybodyLoses.java</code>.
@@ -241,29 +276,29 @@ have 0, 1 or 2 stable places?</p>
 
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>Stable places</th>
 <th>Games</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>0</td>
 <td>12.5%</td>
 </tr>
-<tr class="even">
+<tr>
 <td>1</td>
 <td>75%</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>2</td>
 <td>12.5%</td>
 </tr>
 </tbody>
 </table>
 <p>John Nash proved in 1950 that there is always an equilibrium, if you
-may also choose by chance. For rock paper scissors, that is what
-everybody does: choose each of them once in three times.</p>
+may also choose by chance. For rock paper scissors, you find it if both
+players choose each of the three once in three times, by chance.</p>
 </details>
 
 <h2 id="step-4-a-lake-for-everybody">Step 4: a lake for everybody</h2>
@@ -278,29 +313,29 @@ together?</p>
 
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>Nets</th>
 <th>All fish</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>30</td>
 <td>2700 kg</td>
 </tr>
-<tr class="even">
+<tr>
 <td>50</td>
 <td>3500 kg</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>60</td>
 <td><strong>3600 kg</strong></td>
 </tr>
-<tr class="even">
+<tr>
 <td>70</td>
 <td>3500 kg</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>100</td>
 <td>2000 kg</td>
 </tr>
@@ -329,7 +364,7 @@ And what if there are 1, 2, 3 or 11 people?</p>
 
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>People</th>
 <th>Nets each</th>
 <th>All fish</th>
@@ -337,31 +372,31 @@ And what if there are 1, 2, 3 or 11 people?</p>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>1</td>
 <td>60</td>
 <td>3600 kg</td>
 <td>100%</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2</td>
 <td>40</td>
 <td>3200 kg</td>
 <td>89%</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>3</td>
 <td>30</td>
 <td>2700 kg</td>
 <td>75%</td>
 </tr>
-<tr class="even">
+<tr>
 <td>5</td>
 <td>20</td>
 <td>2000 kg</td>
 <td>56%</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>11</td>
 <td>10</td>
 <td>1100 kg</td>
@@ -369,8 +404,9 @@ And what if there are 1, 2, 3 or 11 people?</p>
 </tr>
 </tbody>
 </table>
-<p>With five people, everybody gets 400 kg instead of 720. All of them
-have more nets, and all of them have less fish.</p>
+<p>So five people catch <strong>a bit more than half</strong> of what is
+possible. Everybody gets 400 kg instead of 720. All of them have more
+nets, and all of them have less fish.</p>
 <p>The person who puts in one more net gets all the extra fish, but the
 loss is for everybody. The more people there are, the less you notice
 your own damage.</p>
@@ -405,48 +441,137 @@ less for each of their 48 nets.</p>
 <p>This is the idea behind a price for CO₂. Who causes damage to others,
 pays for it, and then thinks about it.</p>
 <p>A fee is not the only way. Elinor Ostrom visited people who had
-shared a forest, water or fish for hundreds of years, without a
-disaster. They made their own rules, and checked each other. Ostrom got
-the Nobel Prize in 2009, as the first woman in economics.</p>
+shared a forest, water or fish for a very long time, without a disaster.
+They made their own rules, and checked each other. Ostrom got the Nobel
+Prize in 2009, as the first woman in economics.</p>
 <h2 id="how-sure-is-this">How sure is this?</h2>
 <ul>
-<li><strong>Proved:</strong> the equilibria. In these games, nobody can
-do better alone.</li>
-<li><strong>Our choice:</strong> the ice cream, and the lake with its
-120. In a real lake, there is another problem as well: if you catch too
-many fish this year, fewer fish are born for the next year.</li>
-<li><strong>Not true for everybody:</strong> real people are often nicer
-than this. Some keep a promise, even if it costs them something.</li>
-<li><strong>Only one time:</strong> the stands and the fishers play
-once, and never think of tomorrow. That changes a lot. It is what the
+<li><strong>Exact:</strong> the stable places. In these games, nobody
+can do better by changing alone.</li>
+<li><strong>By chance:</strong> step 3. But with 1,000,000 games, the
+percentages hardly change.</li>
+<li><strong>From real sources:</strong> the cod near Newfoundland, and
+the villages of Elinor Ostrom.</li>
+<li><strong>Our choice:</strong> what the ice cream stands earn, and the
+lake with its 120.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>Next year.</strong> If you catch too many fish this year,
+fewer fish are born for the next year. In the extra challenges, you can
+try that.</li>
+<li><strong>Nice people.</strong> Real people often keep a promise, even
+if it costs them something.</li>
+<li><strong>Tomorrow.</strong> The stands and the fishers play only
+once. If you meet each other again, that changes a lot. It is what the
 next exercise is about.</li>
 </ul>
+<p>So the 56% is only for this lake. But the idea is the same for every
+lake: if you get all of the extra fish and only a part of the damage,
+you take too much.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
-<li><strong>Three prices.</strong> Give the stands a third choice, such
-as €2.75. Choose numbers that make sense. Where do they end up?</li>
+<li><strong>Three prices.</strong> Give the stands a third choice,
+€2.75, between the other two. Choose numbers that make sense. Where do
+they end up?</li>
 <li><strong>Find the formula.</strong> With <em>n</em> people and no
 fee, how many nets does everybody take? Look at the table of step
 5.</li>
-<li><strong>A lake that lives.</strong> Let the fish have young every
-year: the fewer fish are left, the fewer new ones come. When is the lake
-empty?</li>
+<li><strong>A lake that lives.</strong> There is room for 8000 kg of
+fish in a lake, and it starts full. Every year, each net catches 0.5% of
+the fish. After that, new fish come: 0.5 × left × (1 − left ÷ 8000) kg,
+where <em>left</em> is what is still in the lake. What happens in 50
+years with 40, 60 and 100 nets?</li>
 </ul>
 <details>
-<summary>The answer to the formula</summary>
+<summary>The answers</summary>
 
-<p>120 ÷ (n + 1). With 5 people, that is 20.</p>
+<ul>
+<li><strong>Three prices:</strong> with our numbers, both end at
+<strong>€2.50</strong> again. If you are always a bit cheaper than the
+other one, you get more customers, so the price goes down step by step.
+This is our table, with what <em>you</em> earn:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>€3</th>
+<th>€2.75</th>
+<th>€2.50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>You: €3</strong></td>
+<td>€300</td>
+<td>€150</td>
+<td>€100</td>
+</tr>
+<tr>
+<td><strong>You: €2.75</strong></td>
+<td>€420</td>
+<td>€250</td>
+<td>€150</td>
+</tr>
+<tr>
+<td><strong>You: €2.50</strong></td>
+<td>€400</td>
+<td>€300</td>
+<td>€200</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Find the formula:</strong> 120 ÷ (n + 1). With 5 people,
+that is 20.</li>
+<li><strong>A lake that lives:</strong> the first year tells you the
+wrong story! The more nets, the more fish in year 1, but not later:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Nets</th>
+<th>Year 1</th>
+<th>Year 10</th>
+<th>Year 50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40</td>
+<td>1600 kg</td>
+<td>1047 kg</td>
+<td>1000 kg</td>
+</tr>
+<tr>
+<td>60</td>
+<td>2400 kg</td>
+<td>934 kg</td>
+<td>521 kg</td>
+</tr>
+<tr>
+<td>100</td>
+<td>4000 kg</td>
+<td>179 kg</td>
+<td>0 kg</td>
+</tr>
+</tbody>
+</table>
+<p>With 40 nets, you can catch 1000 kg every year, for ever. No other
+number of nets gives you more in the end. From 67 nets, the lake slowly
+becomes empty.</p>
 </details>
 
-<p>Finished, or really stuck? There is a solution as well. Ask your
-parent or teacher: <a href="https://github.com/jquanta/jquanta-economics#for-parents-and-teachers">this
-is where they find it</a>.</p>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The cod:</strong> <a href="https://www.heritage.nf.ca/articles/economy/moratorium.php">Cod
 moratorium</a>, Heritage Newfoundland and Labrador.</li>
 <li><strong>Elinor Ostrom:</strong> <a href="https://nobelprize.org/prizes/economic-sciences/2009/popular-information">the
-Nobel Prize of 2009</a>.</li>
+Nobel Prize of 2009</a>, and <a href="https://www.nobelprize.org/prizes/lists/nobel-prize-awarded-women/">all
+women with a Nobel Prize</a>.</li>
 <li><strong>Equilibria:</strong> <a href="https://en.wikipedia.org/wiki/Nash_equilibrium">Nash
 equilibrium</a> on Wikipedia.</li>
 </ul>
