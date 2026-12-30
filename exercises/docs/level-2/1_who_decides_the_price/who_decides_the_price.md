@@ -11,7 +11,7 @@
 
 Every buyer has a highest price in mind: €100 for the first one, then €95, and so on, down to €45. Every seller has a lowest price: €20, €25, and so on, up to €75. Nobody tells the others.
 
-Guess first: how many of the twelve bikes will be sold, and for how much?
+**Guess first:** suppose that everybody just shouts a price, without thinking at all. How many of the twelve bikes are sold in a day: about **3**, **6** or **9**?
 
 ## Step 1: count them
 
@@ -115,7 +115,7 @@ Stop after 2000 shouts. What do you get now?
 <details>
 <summary>The answer</summary>
 
-**9.3** bikes, for €60 on average, and people win €349 together. That is **97%** of the most that is possible.
+About **9** bikes a day (9.3 on average), for €60 on average, and people win €349 together. That is **97%** of the most that is possible.
 
 </details>
 
@@ -192,22 +192,39 @@ Move the sliders, and find the answers. First guess, every time.
 
 ## How sure is this?
 
-- **Our choice:** all prices are invented, and they fit together nicely, so that the balance is easy to see.
-- **Tested with people:** Edward Chamberlin let students trade two by two, like in step 3, and wrote about it in 1948. The prices were far apart. Vernon Smith was once a student in such a class. Later, Smith let students shout out loud, and they came close to the balance very fast. Smith got a Nobel Prize for this in 2002. The people who shout random prices are an idea of Dhananjay Gode and Shyam Sunder, from 1993.
-- **Left out:** all bikes are the same here, and nobody has power. If there is only *one* seller, everything changes.
-- **Not in the answer:** what is fair. Our sum counts euros. But somebody with little money can't offer much, even if they need the bike the most. An economist can tell you what a law does. If you want that, is another question.
+- **Exact:** the balance, and how much people can win at most. You counted every buyer and every seller.
+- **By chance:** steps 3 and 4. One day is very different from the next, but the average of 20,000 days hardly changes.
+- **From real sources:** the two markets. Edward Chamberlin let students trade two by two, like in step 3, and wrote about it in 1948. The prices were far apart. Vernon Smith was once a student in such a class. Later, Smith let students shout out loud, and they came close to the balance very fast. Smith got a Nobel Prize for this in 2002. The people who shout random prices are an idea of Dhananjay Gode and Shyam Sunder, from 1993.
+- **Our choice:** all prices. They fit together nicely, so that the balance is easy to see.
+
+**Left out:**
+
+- **Differences between bikes.** They are all the same here.
+- **Power.** If there is only *one* seller, everything changes. You can try that below.
+- **What is fair.** Our sum counts euros. But somebody with little money can't offer much, even if they need the bike the most. An economist can tell you what a law does. If you want that, is another question.
+
+In a real market, the price will not be exactly at the balance. But real students came close to it, just like your program.
 
 ## Extra challenges
 
 - **One boss.** All twelve bikes have the same owner, who asks one price for all of them. Which price earns the most? How many people get a bike?
 - **A lowest price.** What happens if a bike must cost at least €80? Where do you know something like that from?
-- **Smart people.** Let people learn: who doesn't get a bike, shouts a better price the next time. Do they come closer to €60?
+- **Smart people.** Let people remember the average price of yesterday. A buyer never shouts more than €10 above it, and a seller never asks less than €10 below it. Do the prices come closer to €60?
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-economics#for-parents-and-teachers).
+<details>
+<summary>The answers</summary>
+
+- **One boss:** the bikes cost the boss €20, €25 and so on, and the cheapest ones go first. The best price is **€75**. Then only 6 people get a bike, and the boss earns €255. At €60, it would be 9 bikes, but only €180. All people together win €330 instead of €360: the boss wins, but the buyers lose more.
+- **A lowest price:** only **5** people buy a bike for €80, and 12 want to sell one. So 7 go home with a bike that they wanted to sell. Something like it is the minimum wage: a lowest price for an hour of work. But a job isn't a bike, so don't use these numbers for it.
+- **Smart people:** yes. On the second day, a price is usually about **€5.50** from €60, instead of €13. People win 99% of the most that is possible.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
-- **The experiments of Vernon Smith:** [the Nobel Prize of 2002](https://www.nobelprize.org/nobel_prizes/economic-sciences/laureates/2002/popular.html).
+- **The experiments of Vernon Smith:** [the Nobel Prize of 2002](https://www.nobelprize.org/nobel_prizes/economic-sciences/laureates/2002/popular.html), and [Smith's own story](https://www.nobelprize.org/prizes/economic-sciences/2002/smith/biographical/), about the class of Chamberlin.
 - **Chamberlin and Smith:** [the double auction](https://web.stanford.edu/~niederle/doubleauction.pdf), Muriel Niederle, Stanford University.
 - **The random traders:** Gode and Sunder, *Allocative efficiency of markets with zero-intelligence traders* (1993).
 

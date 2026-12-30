@@ -13,11 +13,13 @@ It sounds like a silly question. But in 1970, people also earned much less. If e
 
 *Inflation* tells how much more expensive life got in a year. Statistics Netherlands (CBS) follows the prices of everything that people buy: food, rent, clothes, haircuts. You get their numbers from 1965 to 2025.
 
+**Guess first:** compared with everything else that people buy, was bread in 2018 really **more expensive** than in 1970, **about the same**, or **cheaper**?
+
 ## Step 1: guilders
 
 Open `exercises/src/main/java/jquanta/economics/exercises/level1/CheaperInThePast.java` and run it.
 
-Nobody paid with euros in 1970. People in the Netherlands had guilders, with the sign ƒ. The bread cost ƒ0.79. Print `Money.guilders(0.79)`, and then add `.inEuros()`.
+Nobody paid with euros in 1970. People in the Netherlands had guilders, with the sign ƒ. The bread cost about ƒ0.79. Print `Money.guilders(0.79)`, and then add `.inEuros()`.
 
 What happens if you add one euro and one guilder?
 
@@ -70,13 +72,13 @@ What would the bread of 1970 cost in money of 2018? Finish `inMoneyOf`. So did b
 <details>
 <summary>The answer</summary>
 
-€0.36 × 4.62 = **€1.66**. In 2018, bread cost only €1.16. So bread really got *cheaper*, although the number on the price tag was three times as high.
+€0.36 × 4.62 = **€1.66**. In 2018, bread cost only €1.16. So bread really got **cheaper**, although the number on the price tag was three times as high.
 
 </details>
 
 ## Step 4: the supermarket
 
-`Product.ALL` has 11 products. Which one got the most expensive, and which one the cheapest? Guess first. Then finish `realChange`, and print it for all products.
+`Product.ALL` has 11 products. For which one did the real price go up the most, and for which one did it go down the most? Write down what you think. Then finish `realChange`, and print it for all products.
 
 <details>
 <summary>Hint</summary>
@@ -155,15 +157,21 @@ From 1970, it took 10 years. From 2000, it hasn't happened yet in 2025.
 
 ## How sure is this?
 
-- **Measured:** all prices and percentages. CBS changed the prices of 1970 from guilders to euros.
-- **Not the same thing:** the bread was white until 2010, and wheat after that. The milk was whole before 2000, and low-fat after that. How do you compare a phone of 1970 with one of today? That is a difficult question for everybody who measures inflation.
-- **An average:** you don't buy what the average person buys. If you spend most of your money on rent, your own inflation is different.
-- **Left out:** what people earned. Only if you know that, you can tell who could really buy more.
+- **Exact:** the calculation, and that one euro is 2.20371 guilders.
+- **From real sources:** all prices and percentages. CBS gives the prices of 1970 in euros, in whole cents. We changed the €0.36 back to guilders, so the bread could also have cost ƒ0.80.
+
+**Left out:**
+
+- **What people earned.** Only if you know that, you can tell who could really buy more.
+- **What changed in the products.** The bread was white until 2010, and wheat after that. The milk was whole before 2000, and low-fat after that. And how do you compare a phone of 1970 with one of today? That is a difficult question for everybody who measures inflation.
+- **You.** Inflation is an average, and nobody buys exactly what the average person buys. If you spend most of your money on rent, your own inflation is different.
+
+A difference of a few percent says little here. But bread is 30% cheaper and sugar 72%, and that is far too much to be a mistake in the cents.
 
 ## Extra challenges
 
 - **The worst year.** In which year did prices go up the most?
-- **Your parents.** Ask them what they earned in their first job, and in which year. What is that in money of 2025?
+- **Your parents.** Ask them what they earned in their first job, and in which year. What is that in money of 2025? Nobody wants to tell? Then take €1,000 a month in 1990.
 - **Pocket money.** You got €10 a month in 2018. How much must that be in 2025, so that you can buy the same?
 - **Your own basket.** Choose three products, and how much of each you buy in a week. How much did your basket really change?
 
@@ -171,16 +179,17 @@ From 1970, it took 10 years. From 2000, it hasn't happened yet in 2025.
 <summary>The answers</summary>
 
 - The worst year was **1975**, with 10.2%. 2022 comes close, with 10.0%.
-- €1 of 1970 is €6.01 in 2025.
+- €1,000 a month in 1990 is **€2,315.31** in money of 2025.
 - Your pocket money must be **€13.01**.
+- An example of a basket: two loaves of bread, 3 liters of milk and 1 kg of potatoes. In 1970 that was €1.80, or €8.31 in money of 2018. In 2018 it was €6.35. So this basket got **24%** cheaper, even with the potatoes in it.
 
 </details>
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-economics#for-parents-and-teachers).
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-## Where the numbers come from
+## Where this comes from
 
 - **Inflation:** [Inflation rate 3.3 percent in 2025](https://www.cbs.nl/en-gb/news/2026/03/inflation-rate-3-3-percent-in-2025), CBS.
-- **The products:** [Average prices of food](https://www.cbs.nl/en-gb/figures/detail/80345eng), CBS. Eggs and coffee were sold in other packs, so we calculated them for 10 eggs and for 1 kg.
+- **The products:** [Average prices of food](https://www.cbs.nl/en-gb/figures/detail/80345eng), CBS. Eggs and coffee were sold in other packs, so we calculated them for 10 eggs and for 1 kg. This table stops in 2018.
 
 **Next:** [Who decides the price?](../../level-2/1_who_decides_the_price/who_decides_the_price.md), about a market where everybody wants something else.

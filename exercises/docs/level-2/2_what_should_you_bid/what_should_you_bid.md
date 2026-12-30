@@ -14,9 +14,9 @@ If you win and pay €60, you have a guitar of €60, and you paid €60. So you
 There are two kinds of auctions, and you can use both:
 
 - `Auction.FIRST_PRICE`: the winner pays their own bid.
-- `Auction.SECOND_PRICE`: the winner pays the bid of the runner-up. That sounds strange, but it exists.
+- `Auction.SECOND_PRICE`: the winner pays the second-highest bid. That is the bid of the runner-up, the person who almost won. It sounds strange, but it exists.
 
-What would you bid in each of them?
+**Guess first:** in the second kind of auction, what is your best bid: **less than €60**, **exactly €60** or **more than €60**?
 
 ## Step 1: pay what the runner-up bid
 
@@ -45,7 +45,7 @@ For each auction, make a list with your own bid and the bids of the others, `new
 | €80 | €4.27 |
 | €90 | €0.00 |
 
-So just write down what it's worth for you: €60.
+So write down what it's worth for you: **exactly €60**.
 
 </details>
 
@@ -184,7 +184,7 @@ The winner pays far too much. All guesses together are right, but the winner is 
 
 </details>
 
-This is called the *winner's curse*. In 1983, two researchers did it with real students, and jars with $8 in them. The students guessed $5.13 on average, so far too low. But the average winner paid $10.01!
+This is called the *winner's curse*. Two researchers did it with real students, and jars with $8 in them. They wrote about it in 1983. The students guessed $5.13 on average, so far too low. But the average winner paid $10.01!
 
 What should you do if you win such a jar with your bid, and 29 others bid less than you?
 
@@ -197,21 +197,39 @@ Think about that *before* you bid. If you win, you probably guessed too high. So
 
 ## How sure is this?
 
-- **Proved:** being honest is best in a second-price auction, whatever the others do.
-- **Only with our rules:** both auctions bring in the same if nobody knows more than the others, everybody decides alone, and nobody is afraid of a risk. People who don't like risks bid more in a first-price auction.
-- **Not in the program:** in real life, bidders sometimes make secret plans together.
+- **Exact:** it's best to be honest in a second-price auction, whatever the others do. The best bids of step 3 are exact as well.
+- **By chance:** what you win on average. With 1,000,000 auctions, it's usually only a few cents wrong.
+- **From real sources:** the students and their jars, the stamps, and the clock for the flowers.
+- **Our choice:** what the guitar is worth, that every amount from €0 to €100 is just as likely, and the jar with €80 and guesses that are about €20 wrong.
+
+**Left out:**
+
+- **Fear.** People who don't like risks bid more in a first-price auction. Then the seller gets more there.
+- **People who know more than others,** for example because they looked inside the guitar.
+- **Secret plans.** In real life, bidders sometimes agree with each other who will win.
+
+So both auctions only bring in the same with our rules. With real people, a seller has to think about all three.
 
 ## Extra challenges
 
 - **A lowest price.** The guitar stays yours if nobody bids at least €50. Does it help you, with one or two bidders?
 - **Repair the curse.** How much must everybody take off their guess, so that the winner of the jar pays €80 on average? Try 5 and 30 bidders.
-- **Everybody pays.** The highest bid wins, but *everybody* must pay their bid. What would you bid?
+- **Everybody pays.** The highest bid wins, but *everybody* must pay their bid. What would you bid against two others, if they are honest? And if they bid 2/3 × worth³ ÷ 100²?
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-economics#for-parents-and-teachers).
+<details>
+<summary>The answers</summary>
+
+- **A lowest price:** we took the auction where the winner pays the second bid, or €50 if that is more. With one bidder, you get **€25** on average instead of nothing. With two, it's **€41.67** instead of €33.33. But sometimes you keep the guitar: with one bidder, half of the time. With ten bidders, it makes hardly any difference.
+- **Repair the curse:** about **€23** with 5 bidders, and about **€41** with 30 bidders. That is just how much the winner paid too much.
+- **Everybody pays:** if the others are honest, bid **nothing**: every other bid loses money on average. If they use the formula, use it too. With a guitar of €60, you bid **€14.40**, and win €7.20 on average. Did you see that number before? The seller also gets €50 on average again, just like in step 4 with 3 bidders.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
-- **Vickrey:** [Vickrey auction](https://en.wikipedia.org/wiki/Vickrey_auction) on Wikipedia. Stamp collectors have used it since 1893.
+- **Vickrey:** [Vickrey auction](https://en.wikipedia.org/wiki/Vickrey_auction) on Wikipedia, and [the Nobel Prize of 1996](https://www.nobelprize.org/prizes/economic-sciences/1996/vickrey/facts/). Stamp collectors have used this auction since 1893.
 - **The clock:** [How the clocks of Royal FloraHolland work](https://thursd.com/articles/floriculture-explained-how-the-clocks-of-royal-floraholland-work), Thursd.
 - **The jars:** [The winner's curse](https://futilitycloset.com/2015/02/28/the-winners-curse), Futility Closet, about the [experiment of Max Bazerman and William Samuelson](https://www.cs.princeton.edu/courses/archive/spr10/cos444/papers/BazermanSamuelson83.pdf) (1983).
 - **More about auctions:** [the Nobel Prize of 2020](https://www.nobelprize.org/prizes/economic-sciences/2020/press-release/).

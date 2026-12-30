@@ -17,6 +17,7 @@ The first version, about money, markets, auctions and games.
 - [Why does the price of pigs go up and down?](https://jquanta.dev/economics/exercises/docs/level-2/3_the_pig_cycle/the_pig_cycle.html): simulate farmers who are always a year too late.
 - [How can everybody be smart, and everybody lose?](https://jquanta.dev/economics/exercises/docs/level-3/1_smart_and_everybody_loses/smart_and_everybody_loses.html): find the places in a game where nobody wants to change, and save a lake.
 - [Is it smart to be nice?](https://jquanta.dev/economics/exercises/docs/level-3/2_is_it_smart_to_be_nice/is_it_smart_to_be_nice.html): hold a tournament of the prisoner's dilemma.
+- Every exercise starts with a question that you can guess, and tells how sure the answer is. All extra challenges have an answer.
 
 ### The website
 
