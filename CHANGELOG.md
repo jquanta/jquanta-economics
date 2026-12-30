@@ -35,3 +35,7 @@ The first version, about money, markets, auctions and games.
 ### On the screen
 
 - `MarketWindow` is a market with sliders, `PayoffWindow` shows step by step what clever players do, and `BarRace` is a race of bars.
+
+### Uses
+
+- Java 25, and JQuanta Common 0.7.0 for the charts and chances.
