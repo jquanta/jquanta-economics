@@ -13,8 +13,8 @@ If you win and pay €60, you have a guitar of €60, and you paid €60. So you
 
 There are two kinds of auctions, and you can use both:
 
-- `Auction.FIRST_PRICE`: the winner pays their own bid.
-- `Auction.SECOND_PRICE`: the winner pays the second-highest bid. That is the bid of the runner-up, the person who almost won. It sounds strange, but it exists.
+- [`Auction.FIRST_PRICE`](https://github.com/jquanta/jquanta-economics/blob/master/lib/src/main/java/jquanta/economics/auctions/Auction.java#L20): the winner pays their own bid.
+- [`Auction.SECOND_PRICE`](https://github.com/jquanta/jquanta-economics/blob/master/lib/src/main/java/jquanta/economics/auctions/Auction.java#L23): the winner pays the second-highest bid. That is the bid of the runner-up, the person who almost won. It sounds strange, but it exists.
 
 **Guess first:** in the second kind of auction, what is your best bid: **less than €60**, **exactly €60** or **more than €60**?
 

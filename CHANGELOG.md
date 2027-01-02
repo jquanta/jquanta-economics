@@ -23,6 +23,7 @@ The first version, about money, markets, auctions and games.
 
 - [The homepage](https://jquanta.dev/economics/) shows all exercises.
 - [For teachers](https://jquanta.dev/economics/docs/for_teachers.html) shows which topics the exercises cover, and helps you choose an exercise, do it for real, and discuss it.
+- On many exercise pages, the names of data and of ready-made code are links now. One click shows you the numbers or the code on GitHub.
 
 ### The library
 

@@ -191,7 +191,7 @@ again: with those who react <strong>a lot</strong>, with those who react
 <code>CALM</code>, <code>QUICK</code> and <code>WILD</code>. What is the
 difference between them? Look at the numbers.</p>
 <p>At which price do people want to buy just as many pigs as the farmers
-want to sell? You can ask a <code>Market</code>:</p>
+want to sell? You can ask a <a href="https://github.com/jquanta/jquanta-economics/blob/master/lib/src/main/java/jquanta/economics/markets/Market.java"><code>Market</code></a>:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Market market <span class="op">=</span> <span class="kw">new</span> <span class="fu">Market</span><span class="op">(</span>PEOPLE<span class="op">,</span> CALM<span class="op">);</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>market<span class="op">.</span><span class="fu">balance</span><span class="op">());</span></span></code></pre></div>
 <details>
@@ -302,7 +302,7 @@ year.</p>
 <summary>Hint</summary>
 
 <p>If you expected €150, and the price was €170, you now expect €160. So
-with <code>Money</code>:
+with <a href="https://github.com/jquanta/jquanta-economics/blob/master/lib/src/main/java/jquanta/economics/money/Money.java"><code>Money</code></a>:
 <code>expected.plus(price.minus(expected).times(0.5))</code>.</p>
 </details>
 

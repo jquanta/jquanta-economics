@@ -209,7 +209,7 @@ somebody who is <strong>nice until you are not</strong>?</p>
 send in a program that plays this game. All programs played against each
 other, 200 rounds each time. Which one would get the most points? You
 are going to do that again.</p>
-<p>A plan is a <code>Strategy</code>. It gets two lists, with your own
+<p>A plan is a <a href="https://github.com/jquanta/jquanta-economics/blob/master/lib/src/main/java/jquanta/economics/games/Strategy.java"><code>Strategy</code></a>. It gets two lists, with your own
 moves and those of the other one until now, and says what you do next.
 So a lambda is enough:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Strategy angel <span class="op">=</span> <span class="op">(</span>mine<span class="op">,</span> theirs<span class="op">)</span> <span class="op">-&gt;</span> Move<span class="op">.</span><span class="fu">COOPERATE</span><span class="op">;</span></span>
@@ -404,7 +404,7 @@ generation:</p>
 points</strong></p>
 <p>Your points depend on whom you meet, so on how many there are of
 every plan. Play it for 60 generations without mistakes, and show it
-with a <code>BarRace</code>.</p>
+with a <a href="https://github.com/jquanta/jquanta-economics/blob/master/visuals/src/main/java/jquanta/economics/visuals/BarRace.java"><code>BarRace</code></a>.</p>
 <details>
 <summary>Hint</summary>
 
