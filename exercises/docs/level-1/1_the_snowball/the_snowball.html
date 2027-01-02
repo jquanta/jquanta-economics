@@ -182,7 +182,7 @@ years: about <strong>€19,000</strong>, <strong>€32,000</strong> or
 <p>Open
 <code>exercises/src/main/java/jquanta/economics/exercises/level1/TheSnowball.java</code>
 and run it. It prints the interest on €600.</p>
-<p>An amount of money is a <code>Money</code> here, and not a
+<p>An amount of money is a <a href="https://github.com/jquanta/jquanta-economics/blob/master/lib/src/main/java/jquanta/economics/money/Money.java"><code>Money</code></a> here, and not a
 <code>double</code>. It counts in whole cents, just like a real bank.
 You can do this with it:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Money total <span class="op">=</span> Money<span class="op">.</span><span class="fu">ZERO</span><span class="op">;</span></span>
@@ -279,7 +279,7 @@ wants plain numbers, and <code>amount()</code> gives you one:</p>
 </details>
 
 <p>Now make a race of it. Replace <code>SimpleChart</code> with
-<code>BarRace</code>, and add the same points:</p>
+<a href="https://github.com/jquanta/jquanta-economics/blob/master/visuals/src/main/java/jquanta/economics/visuals/BarRace.java"><code>BarRace</code></a>, and add the same points:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>BarRace race <span class="op">=</span> <span class="kw">new</span> <span class="fu">BarRace</span><span class="op">(</span><span class="st">&quot;€600 every year&quot;</span><span class="op">,</span> <span class="st">&quot;Year&quot;</span><span class="op">,</span> <span class="st">&quot;€&quot;</span><span class="op">);</span></span></code></pre></div>
 <details>
 <summary>What the race should look like</summary>

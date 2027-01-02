@@ -19,7 +19,7 @@ A pig needs time. From the start, it's almost four months until it is born, and 
 
 Open `exercises/src/main/java/jquanta/economics/exercises/level2/ThePigCycle.java`. `PEOPLE` buy pigs, and there are three kinds of farmers: `CALM`, `QUICK` and `WILD`. What is the difference between them? Look at the numbers.
 
-At which price do people want to buy just as many pigs as the farmers want to sell? You can ask a `Market`:
+At which price do people want to buy just as many pigs as the farmers want to sell? You can ask a [`Market`](https://github.com/jquanta/jquanta-economics/blob/master/lib/src/main/java/jquanta/economics/markets/Market.java):
 
 ```java
 Market market = new Market(PEOPLE, CALM);
@@ -94,7 +94,7 @@ What happens to the quick and the wild farmers now?
 <details>
 <summary>Hint</summary>
 
-If you expected €150, and the price was €170, you now expect €160. So with `Money`: `expected.plus(price.minus(expected).times(0.5))`.
+If you expected €150, and the price was €170, you now expect €160. So with [`Money`](https://github.com/jquanta/jquanta-economics/blob/master/lib/src/main/java/jquanta/economics/money/Money.java): `expected.plus(price.minus(expected).times(0.5))`.
 
 </details>
 

@@ -17,7 +17,7 @@
 
 Open `exercises/src/main/java/jquanta/economics/exercises/level1/TheSnowball.java` and run it. It prints the interest on €600.
 
-An amount of money is a `Money` here, and not a `double`. It counts in whole cents, just like a real bank. You can do this with it:
+An amount of money is a [`Money`](https://github.com/jquanta/jquanta-economics/blob/master/lib/src/main/java/jquanta/economics/money/Money.java) here, and not a `double`. It counts in whole cents, just like a real bank. You can do this with it:
 
 ```java
 Money total = Money.ZERO;
@@ -93,7 +93,7 @@ chart.show();
 
 </details>
 
-Now make a race of it. Replace `SimpleChart` with `BarRace`, and add the same points:
+Now make a race of it. Replace `SimpleChart` with [`BarRace`](https://github.com/jquanta/jquanta-economics/blob/master/visuals/src/main/java/jquanta/economics/visuals/BarRace.java), and add the same points:
 
 ```java
 BarRace race = new BarRace("€600 every year", "Year", "€");

@@ -26,7 +26,7 @@ Whatever the other does, you get more if you defect. But if both do that, both g
 
 In 1980, the political scientist Robert Axelrod asked researchers to send in a program that plays this game. All programs played against each other, 200 rounds each time. Which one would get the most points? You are going to do that again.
 
-A plan is a `Strategy`. It gets two lists, with your own moves and those of the other one until now, and says what you do next. So a lambda is enough:
+A plan is a [`Strategy`](https://github.com/jquanta/jquanta-economics/blob/master/lib/src/main/java/jquanta/economics/games/Strategy.java). It gets two lists, with your own moves and those of the other one until now, and says what you do next. So a lambda is enough:
 
 ```java
 Strategy angel = (mine, theirs) -> Move.COOPERATE;
@@ -150,7 +150,7 @@ People look at who is doing well, and copy them. At the start, all six plans are
 
 **new part = old part × your points ÷ the average points**
 
-Your points depend on whom you meet, so on how many there are of every plan. Play it for 60 generations without mistakes, and show it with a `BarRace`.
+Your points depend on whom you meet, so on how many there are of every plan. Play it for 60 generations without mistakes, and show it with a [`BarRace`](https://github.com/jquanta/jquanta-economics/blob/master/visuals/src/main/java/jquanta/economics/visuals/BarRace.java).
 
 <details>
 <summary>Hint</summary>
